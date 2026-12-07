@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" role="img" aria-label="HBSTORE primary logo">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5B3CC4"/>
+      <stop offset="100%" stop-color="#8B6CE6"/>
+    </linearGradient>
+  </defs>
+  <rect x="124" y="10" width="72" height="72" rx="22" fill="#171717"/>
+  <path d="M140 28h5v15h12V28h5v36h-5V48h-12v16h-5V28Z" fill="#FFFFFF"/>
+  <path d="M168 28h10.5c6 0 9.8 3 9.8 8.5 0 3.5-1.8 6.1-4.9 7.3 4 .9 6.7 4 6.7 8.4 0 6.2-4.6 10-11.2 10H168V28Zm5.2 14.2h5c3.2 0 5.2-1.7 5.2-4.8 0-2.9-1.9-4.6-5.3-4.6h-4.9v9.4Zm0 16.9h5.4c3.7 0 5.7-1.9 5.7-5.2 0-3.3-2.2-5.3-6-5.3h-5.1v10.5Z" fill="#F2EEFB"/>
+  <circle cx="187.5" cy="64.5" r="4.5" fill="url(#accent)"/>
+  <text x="160" y="118" text-anchor="middle" font-family="Inter, 'Plus Jakarta Sans', Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="2" fill="#171717">HB<tspan font-weight="500">STORE</tspan></text>
+  <rect x="118" y="128" width="84" height="3" rx="1.5" fill="url(#accent)"/>
+  <text x="160" y="146" text-anchor="middle" font-family="Inter, 'Plus Jakarta Sans', Arial, sans-serif" font-size="8.5" font-weight="500" letter-spacing="3" fill="#6B6B6B">PREMIUM APPLE PRODUCTS</text>
+</svg>

@@ -1,0 +1,24 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="HBSTORE brand cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#171717"/>
+      <stop offset="100%" stop-color="#2A2238"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5B3CC4"/>
+      <stop offset="100%" stop-color="#8B6CE6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="315" r="260" fill="#5B3CC4" fill-opacity="0.10"/>
+  <circle cx="980" cy="315" r="160" fill="none" stroke="#8B6CE6" stroke-opacity="0.15"/>
+  <rect x="120" y="180" width="96" height="96" rx="28" fill="#F7F7F8"/>
+  <path d="M141 204h6.5v20h16V204h6.5v48h-6.5V230h-16v22H141v-48Z" fill="#171717"/>
+  <path d="M178 204h14c8 0 13 4 13 11.2 0 4.7-2.4 8.1-6.5 9.7 5.3 1.2 8.9 5.3 8.9 11.2 0 8.2-6.1 13.9-14.9 13.9H178V204Zm6.9 18.8h6.6c4.3 0 6.9-2.2 6.9-6.2 0-3.9-2.5-6.1-7-6.1h-6.5v12.3Zm0 22.5h7.2c4.9 0 7.6-2.5 7.6-6.9 0-4.4-2.9-7-8-7h-6.8v13.9Z" fill="#3A2A66"/>
+  <circle cx="204" cy="252" r="6" fill="url(#accent)"/>
+  <text x="240" y="252" font-family="Inter,Arial,sans-serif" font-size="72" font-weight="700" letter-spacing="2" fill="#F7F7F8">HB</text>
+  <text x="348" y="252" font-family="Inter,Arial,sans-serif" font-size="72" font-weight="500" letter-spacing="2" fill="#F7F7F8">STORE</text>
+  <rect x="242" y="272" width="110" height="4" rx="2" fill="url(#accent)"/>
+  <text x="242" y="315" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="500" letter-spacing="6" fill="#B8B8C2">PREMIUM APPLE PRODUCTS</text>
+  <text x="120" y="500" font-family="Inter,Arial,sans-serif" font-size="18" fill="#8E8E96">iPhone • iPad • Mac • Watch • AirPods • Accessories</text>
+</svg>

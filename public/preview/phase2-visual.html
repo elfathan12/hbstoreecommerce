@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HBSTORE Phase 2 — Preview Visual (Foto)</title>
+  <style>
+    :root{--bg:#F7F7F8;--ink:#171717;--muted:#666;--line:#E5E5E8;--accent:#5B3CC4}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    .wrap{max-width:1400px;margin:0 auto;padding:32px 20px 72px}
+    h1{margin:0 0 6px;font-size:30px;letter-spacing:-.4px}.sub{color:var(--muted);margin:0 0 18px}
+    .note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;color:#444;margin-bottom:24px}
+    h2{font-size:20px;margin:34px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+    .grid{display:grid;gap:16px}.two{grid-template-columns:2fr 1fr}.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.support{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width:1000px){.two,.cats,.support{grid-template-columns:1fr}}
+    .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+    .card h3{margin:0 0 10px;font-size:13px;color:#444}
+    .card p{margin:8px 0 0;font-size:12px;color:#777;word-break:break-all}
+    .frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+    .frame img{display:block;width:100%;height:auto}
+    .mobile{max-width:390px}
+    .pill{display:inline-block;background:#F0ECFA;color:var(--accent);font-size:11px;font-weight:600;padding:4px 8px;border-radius:999px;margin-left:8px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>HBSTORE — Preview Visual Phase 2 (Revisi Foto)</h1>
+    <p class="sub">Banner/kategori/supporting menggunakan foto produk asli berlisensi (Unsplash/Pexels) yang dikomposisi lokal. Logo HBSTORE tidak diubah.</p>
+    <div class="note"><strong>Catatan:</strong> Ini visual promosi/komposisi lokal, bukan foto inventaris aktual toko. Foto produk aktual akan diunggah melalui dashboard admin. Tidak ada logo Apple sebagai logo HBSTORE. Tidak ada klaim reseller resmi. Sumber/lisensi: lihat <code>ASSET_SOURCES.md</code>.</div>
+
+    <h2>Logo (disetujui, tidak diubah)</h2>
+    <div class="grid support">
+      <div class="card"><h3>Logo Horizontal</h3><div class="frame" style="padding:24px;background:#fff"><img src="../assets/branding/logo-horizontal.svg" alt="Logo horizontal" style="max-width:520px"></div></div>
+      <div class="card"><h3>Logo Light (di background gelap)</h3><div class="frame" style="padding:24px;background:#171717"><img src="../assets/branding/logo-light.svg" alt="Logo light" style="max-width:520px"></div></div>
+    </div>
+
+    <h2>Banner Utama <span class="pill">Desktop + Mobile</span></h2>
+    <div class="grid">
+      <div class="card"><h3>Hero iPhone (Desktop 1600x700)</h3><div class="frame"><img src="../assets/photos/banners/hero-iphone.webp" alt="Hero iPhone"></div><p>public/assets/photos/banners/hero-iphone.webp</p></div>
+      <div class="card"><h3>Hero iPhone (Mobile 900x1200)</h3><div class="frame mobile"><img src="../assets/photos/banners/hero-iphone-mobile.webp" alt="Hero iPhone mobile"></div><p>public/assets/photos/banners/hero-iphone-mobile.webp</p></div>
+
+      <div class="card"><h3>Hero MacBook (Desktop 1600x700)</h3><div class="frame"><img src="../assets/photos/banners/hero-macbook.webp" alt="Hero MacBook"></div><p>public/assets/photos/banners/hero-macbook.webp</p></div>
+      <div class="card"><h3>Hero MacBook (Mobile 900x1200)</h3><div class="frame mobile"><img src="../assets/photos/banners/hero-macbook-mobile.webp" alt="Hero MacBook mobile"></div><p>public/assets/photos/banners/hero-macbook-mobile.webp</p></div>
+
+      <div class="card"><h3>Hero Apple Ecosystem (Desktop 1600x700)</h3><div class="frame"><img src="../assets/photos/banners/hero-ecosystem.webp" alt="Hero Ecosystem"></div><p>public/assets/photos/banners/hero-ecosystem.webp</p></div>
+      <div class="card"><h3>Hero Apple Ecosystem (Mobile 900x1200)</h3><div class="frame mobile"><img src="../assets/photos/banners/hero-ecosystem-mobile.webp" alt="Hero Ecosystem mobile"></div><p>public/assets/photos/banners/hero-ecosystem-mobile.webp</p></div>
+    </div>
+
+    <h2>Banner Tambahan</h2>
+    <div class="grid">
+      <div class="card"><h3>Promo Banner (1600x520)</h3><div class="frame"><img src="../assets/photos/banners/promo-banner.webp" alt="Promo"></div><p>public/assets/photos/banners/promo-banner.webp</p></div>
+      <div class="card"><h3>About Banner (1600x520)</h3><div class="frame"><img src="../assets/photos/banners/about-banner.webp" alt="About"></div><p>public/assets/photos/banners/about-banner.webp</p></div>
+    </div>
+
+    <h2>Kategori (foto berbeda per kategori)</h2>
+    <div class="grid cats">
+      <div class="card"><h3>iPhone</h3><div class="frame"><img src="../assets/photos/categories/category-iphone.webp" alt="iPhone"></div><p>category-iphone.webp</p></div>
+      <div class="card"><h3>MacBook</h3><div class="frame"><img src="../assets/photos/categories/category-macbook.webp" alt="MacBook"></div><p>category-macbook.webp</p></div>
+      <div class="card"><h3>iPad</h3><div class="frame"><img src="../assets/photos/categories/category-ipad.webp" alt="iPad"></div><p>category-ipad.webp</p></div>
+      <div class="card"><h3>Apple Watch</h3><div class="frame"><img src="../assets/photos/categories/category-watch.webp" alt="Watch"></div><p>category-watch.webp</p></div>
+      <div class="card"><h3>AirPods</h3><div class="frame"><img src="../assets/photos/categories/category-airpods.webp" alt="AirPods"></div><p>category-airpods.webp</p></div>
+      <div class="card"><h3>Accessories</h3><div class="frame"><img src="../assets/photos/categories/category-accessories.webp" alt="Accessories"></div><p>category-accessories.webp</p></div>
+    </div>
+
+    <h2>Aset Pendukung</h2>
+    <div class="grid support">
+      <div class="card"><h3>About Hero Photo</h3><div class="frame"><img src="../assets/photos/supporting/about-hero-photo.webp" alt="About hero"></div><p>public/assets/photos/supporting/about-hero-photo.webp</p></div>
+      <div class="card"><h3>Empty Cart (Photo)</h3><div class="frame"><img src="../assets/photos/supporting/empty-cart-photo.webp" alt="Empty cart"></div><p>empty-cart-photo.webp</p></div>
+      <div class="card"><h3>Empty Orders (Photo)</h3><div class="frame"><img src="../assets/photos/supporting/empty-orders-photo.webp" alt="Empty orders"></div><p>empty-orders-photo.webp</p></div>
+      <div class="card"><h3>Empty Wishlist (Photo)</h3><div class="frame"><img src="../assets/photos/supporting/empty-wishlist-photo.webp" alt="Empty wishlist"></div><p>empty-wishlist-photo.webp</p></div>
+    </div>
+  </div>
+</body>
+</html>

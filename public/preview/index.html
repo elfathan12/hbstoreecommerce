@@ -1,0 +1,84 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HBSTORE — Preview Branding & Aset (Phase 2)</title>
+  <style>
+    :root{--bg:#F7F7F8;--ink:#171717;--muted:#666;--line:#E6E6E9;--accent:#5B3CC4;}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,Plus Jakarta Sans,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+    .wrap{max-width:1280px;margin:0 auto;padding:40px 24px 80px}
+    h1{font-size:32px;margin:0 0 6px;letter-spacing:-.5px} .sub{color:var(--muted);margin:0 0 28px}
+    .note{background:#fff;border:1px solid var(--line);padding:14px 16px;border-radius:12px;color:#444;margin-bottom:28px;font-size:14px}
+    h2{font-size:20px;margin:36px 0 14px;padding-top:20px;border-top:1px solid var(--line)}
+    .grid{display:grid;gap:16px}
+    .logos{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .banners{grid-template-columns:1fr}
+    .cats{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+    .card h3{font-size:13px;margin:0 0 10px;color:#444;font-weight:600}
+    .card p{font-size:12px;color:#777;margin:8px 0 0;word-break:break-all}
+    .preview{display:flex;align-items:center;justify-content:center;min-height:140px;border-radius:10px;padding:18px;background:#fff;border:1px dashed #e1e1e5;overflow:hidden}
+    .preview.dark{background:#171717;border-color:#2a2a2a}
+    .preview.soft{background:#F7F7F8}
+    .preview img{max-width:100%;height:auto;display:block}
+    .banner-preview{padding:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+    .banner-preview img{width:100%;height:auto;display:block}
+    .two{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+    @media (max-width:900px){.two{grid-template-columns:1fr}}
+    .tag{display:inline-block;font-size:11px;padding:4px 8px;border-radius:999px;background:#F0ECFA;color:var(--accent);font-weight:600;margin-left:8px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>HBSTORE — Preview Branding & Aset</h1>
+    <p class="sub">Phase 2 deliverables (SVG lokal). Buka file ini di browser untuk meninjau sebelum Phase 3.</p>
+    <div class="note"><strong>Catatan:</strong> Semua aset adalah visual ilustratif/orisinal untuk HBSTORE. Tidak ada logo Apple yang dipakai sebagai logo HBSTORE. Banner bukan foto produk aktual yang dijual. Tidak ada klaim authorized reseller.</div>
+
+    <h2>1. Logo & Identitas</h2>
+    <div class="grid logos">
+      <div class="card"><h3>Logo Primary</h3><div class="preview soft"><img src="../assets/branding/logo-primary.svg" alt="Logo primary" style="max-height:160px"></div><p>public/assets/branding/logo-primary.svg</p></div>
+      <div class="card"><h3>Logo Horizontal</h3><div class="preview soft"><img src="../assets/branding/logo-horizontal.svg" alt="Logo horizontal"></div><p>public/assets/branding/logo-horizontal.svg</p></div>
+      <div class="card"><h3>Logo Wordmark</h3><div class="preview soft"><img src="../assets/branding/logo-wordmark.svg" alt="Wordmark"></div><p>public/assets/branding/logo-wordmark.svg</p></div>
+      <div class="card"><h3>Monogram / Mark</h3><div class="preview soft"><img src="../assets/branding/logo-mark.svg" alt="Mark" style="max-height:120px"></div><p>public/assets/branding/logo-mark.svg</p></div>
+      <div class="card"><h3>Logo Dark (untuk bg terang)</h3><div class="preview soft"><img src="../assets/branding/logo-dark.svg" alt="Logo dark"></div><p>public/assets/branding/logo-dark.svg</p></div>
+      <div class="card"><h3>Logo Light (untuk bg gelap)</h3><div class="preview dark"><img src="../assets/branding/logo-light.svg" alt="Logo light"></div><p>public/assets/branding/logo-light.svg</p></div>
+      <div class="card"><h3>Favicon</h3><div class="preview soft"><img src="../assets/branding/favicon.svg" alt="Favicon" style="max-height:96px"></div><p>public/assets/branding/favicon.svg</p></div>
+      <div class="card"><h3>Brand Cover</h3><div class="banner-preview"><img src="../assets/branding/brand-cover.svg" alt="Brand cover"></div><p>public/assets/branding/brand-cover.svg</p></div>
+    </div>
+
+    <h2>2. Hero Banners <span class="tag">Desktop + Mobile</span></h2>
+    <div class="grid banners">
+      <div class="card"><h3>Banner 1 — iPhone Collection (Desktop)</h3><div class="banner-preview"><img src="../assets/banners/hero-iphone.svg" alt="Hero iPhone"></div><p>public/assets/banners/hero-iphone.svg</p></div>
+      <div class="card"><h3>Banner 1 — iPhone Collection (Mobile)</h3><div class="banner-preview" style="max-width:420px"><img src="../assets/banners/hero-iphone-mobile.svg" alt="Hero iPhone mobile"></div><p>public/assets/banners/hero-iphone-mobile.svg</p></div>
+      <div class="card"><h3>Banner 2 — MacBook Collection (Desktop)</h3><div class="banner-preview"><img src="../assets/banners/hero-macbook.svg" alt="Hero MacBook"></div><p>public/assets/banners/hero-macbook.svg</p></div>
+      <div class="card"><h3>Banner 2 — MacBook Collection (Mobile)</h3><div class="banner-preview" style="max-width:420px"><img src="../assets/banners/hero-macbook-mobile.svg" alt="Hero MacBook mobile"></div><p>public/assets/banners/hero-macbook-mobile.svg</p></div>
+      <div class="card"><h3>Banner 3 — Apple Ecosystem (Desktop)</h3><div class="banner-preview"><img src="../assets/banners/hero-ecosystem.svg" alt="Hero Ecosystem"></div><p>public/assets/banners/hero-ecosystem.svg</p></div>
+      <div class="card"><h3>Banner 3 — Apple Ecosystem (Mobile)</h3><div class="banner-preview" style="max-width:420px"><img src="../assets/banners/hero-ecosystem-mobile.svg" alt="Hero Ecosystem mobile"></div><p>public/assets/banners/hero-ecosystem-mobile.svg</p></div>
+    </div>
+
+    <h2>3. Banner Tambahan</h2>
+    <div class="grid banners">
+      <div class="card"><h3>Promo Banner</h3><div class="banner-preview"><img src="../assets/banners/promo-banner.svg" alt="Promo banner"></div><p>public/assets/banners/promo-banner.svg</p></div>
+      <div class="card"><h3>About Banner</h3><div class="banner-preview"><img src="../assets/banners/about-banner.svg" alt="About banner"></div><p>public/assets/banners/about-banner.svg</p></div>
+    </div>
+
+    <h2>4. Kategori</h2>
+    <div class="grid cats">
+      <div class="card"><h3>iPhone</h3><div class="banner-preview"><img src="../assets/categories/category-iphone.svg" alt="iPhone"></div><p>public/assets/categories/category-iphone.svg</p></div>
+      <div class="card"><h3>iPad</h3><div class="banner-preview"><img src="../assets/categories/category-ipad.svg" alt="iPad"></div><p>public/assets/categories/category-ipad.svg</p></div>
+      <div class="card"><h3>MacBook</h3><div class="banner-preview"><img src="../assets/categories/category-macbook.svg" alt="MacBook"></div><p>public/assets/categories/category-macbook.svg</p></div>
+      <div class="card"><h3>Apple Watch</h3><div class="banner-preview"><img src="../assets/categories/category-watch.svg" alt="Watch"></div><p>public/assets/categories/category-watch.svg</p></div>
+      <div class="card"><h3>AirPods</h3><div class="banner-preview"><img src="../assets/categories/category-airpods.svg" alt="AirPods"></div><p>public/assets/categories/category-airpods.svg</p></div>
+      <div class="card"><h3>Aksesoris</h3><div class="banner-preview"><img src="../assets/categories/category-accessories.svg" alt="Accessories"></div><p>public/assets/categories/category-accessories.svg</p></div>
+    </div>
+
+    <h2>5. Ilustrasi Pendukung</h2>
+    <div class="grid cats">
+      <div class="card"><h3>Empty Cart</h3><div class="banner-preview"><img src="../assets/illustrations/empty-cart.svg" alt="Empty cart"></div><p>public/assets/illustrations/empty-cart.svg</p></div>
+      <div class="card"><h3>Empty State</h3><div class="banner-preview"><img src="../assets/illustrations/empty-state.svg" alt="Empty state"></div><p>public/assets/illustrations/empty-state.svg</p></div>
+      <div class="card"><h3>Ecosystem</h3><div class="banner-preview"><img src="../assets/illustrations/ecosystem.svg" alt="Ecosystem"></div><p>public/assets/illustrations/ecosystem.svg</p></div>
+    </div>
+  </div>
+</body>
+</html>
