@@ -3,6 +3,7 @@ import { Trash2, ShoppingBag, ArrowRight } from 'lucide-react'
 import { useCartStore } from '../../stores/cartStore'
 import { formatCurrency } from '../../utils/format'
 import { EmptyState } from '../../components/common/States'
+import { clearBuyNowItem } from '../../utils/directCheckout'
 
 export default function CartPage() {
   const { items, updateQty, toggleSelect, selectAll, removeItem, subtotal, clearSelected } = useCartStore()
@@ -77,7 +78,7 @@ export default function CartPage() {
               <span className="font-semibold text-[var(--color-ink)]">Total</span>
               <span className="text-lg font-bold text-[var(--color-ink)]">{formatCurrency(total)}</span>
             </div>
-            <button disabled={selected.length === 0} onClick={()=>navigate('/checkout')} className="btn btn-primary w-full mt-6">Lanjut ke Checkout <ArrowRight size={16}/></button>
+            <button disabled={selected.length === 0} onClick={() => { clearBuyNowItem(); navigate('/checkout') }} className="btn btn-primary w-full mt-6">Lanjut ke Checkout <ArrowRight size={16}/></button>
             <Link to="/products" className="btn btn-ghost w-full mt-2">Lanjut Belanja</Link>
           </div>
         </div>

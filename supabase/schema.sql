@@ -631,11 +631,13 @@ end;
 $$;
 
 -- Atomic checkout/order creation (validates stock, prices, shipping, and voucher server-side)
+drop function if exists public.create_order_checkout(jsonb, jsonb, jsonb, text);
 create or replace function public.create_order_checkout(
   p_items jsonb,
   p_shipping jsonb default '{}'::jsonb,
   p_voucher jsonb default null,
-  p_notes text default null
+  p_notes text default null,
+  p_clear_cart boolean default true
 )
 returns jsonb
 language plpgsql
@@ -800,10 +802,12 @@ begin
   insert into public.order_status_history (order_id, from_status, to_status, note, changed_by)
     values (v_order_id, null, 'awaiting_payment', 'Pesanan dibuat.', v_user_id);
 
-  -- Clean up selected items from persistent DB cart if present
-  select id into v_cart_id from public.carts where user_id = v_user_id;
-  if v_cart_id is not null then
-    delete from public.cart_items where cart_id = v_cart_id and is_selected = true;
+  -- Clean up selected items from persistent DB cart if present (skip for Direct Checkout)
+  if coalesce(p_clear_cart, true) then
+    select id into v_cart_id from public.carts where user_id = v_user_id;
+    if v_cart_id is not null then
+      delete from public.cart_items where cart_id = v_cart_id and is_selected = true;
+    end if;
   end if;
 
   return jsonb_build_object('id', v_order_id, 'order_number', v_order_number, 'total', v_total, 'status', 'awaiting_payment');

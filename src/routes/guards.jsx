@@ -6,7 +6,8 @@ export function ProtectedRoute() {
   const { profile, loading } = useAuthStore()
   const location = useLocation()
   if (loading) return <PageLoading />
-  if (!profile) return <Navigate to="/login" replace state={{ from: location.pathname }} />
+  const from = `${location.pathname}${location.search || ''}`
+  if (!profile) return <Navigate to="/login" replace state={{ ...location.state, from }} />
   return <Outlet />
 }
 
@@ -14,14 +15,27 @@ export function AdminRoute() {
   const { profile, loading } = useAuthStore()
   const location = useLocation()
   if (loading) return <PageLoading />
-  if (!profile) return <Navigate to="/login" replace state={{ from: location.pathname }} />
+  const from = `${location.pathname}${location.search || ''}`
+  if (!profile) return <Navigate to="/login" replace state={{ ...location.state, from }} />
   if (profile.role !== 'admin') return <Navigate to="/account" replace />
   return <Outlet />
 }
 
 export function GuestRoute() {
   const { profile, loading } = useAuthStore()
+  const location = useLocation()
   if (loading) return <PageLoading />
-  if (profile) return <Navigate to={profile.role === 'admin' ? '/admin' : '/account'} replace />
+  if (profile) {
+    const from = location.state?.from
+    const buyNowItem = location.state?.buyNowItem
+    const target = from || (profile.role === 'admin' ? '/admin' : '/account')
+    return (
+      <Navigate
+        to={target}
+        replace
+        state={buyNowItem ? { mode: 'buy_now', buyNowItem } : undefined}
+      />
+    )
+  }
   return <Outlet />
 }

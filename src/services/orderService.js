@@ -1,6 +1,8 @@
 ﻿import { supabase, isSupabaseConfigured } from '../config/supabase'
 import { loadDb, saveDb, uid, nowIso } from './localDb'
 import { uploadPrivateFile } from './storageService'
+import { syncCartItemsToServer } from './cartService'
+import { useCartStore } from '../stores/cartStore'
 
 export async function listOrders({ userId, status } = {}) {
   if (!isSupabaseConfigured) {
@@ -80,7 +82,7 @@ export async function validateVoucher(code, subtotal) {
   return supabase.rpc('validate_voucher_preview', { p_code: cleanCode, p_subtotal: Number(subtotal || 0) })
 }
 
-export async function createOrder({ user_id, items, shipping, voucher, notes }) {
+export async function createOrder({ user_id, items, shipping, voucher, notes, clearCart = true }) {
   if (!isSupabaseConfigured) {
     const db = loadDb()
     const subtotal = items.reduce((s, i) => s + Number(i.price) * Number(i.quantity), 0)
@@ -145,7 +147,27 @@ export async function createOrder({ user_id, items, shipping, voucher, notes }) 
     return { data: order, error: null }
   }
 
-  return supabase.rpc('create_order_checkout', { p_items: items, p_shipping: shipping, p_voucher: voucher, p_notes: notes })
+  let res = await supabase.rpc('create_order_checkout', {
+    p_items: items,
+    p_shipping: shipping,
+    p_voucher: voucher,
+    p_notes: notes,
+    p_clear_cart: clearCart,
+  })
+
+  if (res.error && (res.error.code === 'PGRST202' || /p_clear_cart|Could not find the function/i.test(res.error.message || ''))) {
+    res = await supabase.rpc('create_order_checkout', {
+      p_items: items,
+      p_shipping: shipping,
+      p_voucher: voucher,
+      p_notes: notes,
+    })
+    if (!res.error && clearCart === false && user_id) {
+      await syncCartItemsToServer(user_id, useCartStore.getState().items)
+    }
+  }
+
+  return res
 }
 
 export async function submitPaymentProof(order, file) {

@@ -8,6 +8,7 @@ import { useCartStore, useToastStore } from '../../stores/cartStore'
 import { useAuthStore } from '../../stores/authStore'
 import { PageLoading, EmptyState } from '../../components/common/States'
 import ProductCard from '../../components/product/ProductCard'
+import { startDirectCheckout } from '../../utils/directCheckout'
 
 export default function ProductDetailPage() {
   const { slug } = useParams()
@@ -75,7 +76,7 @@ export default function ProductDetailPage() {
   const storage = variant?.storage_capacity || product.storage_capacity
   const color = variant?.color || product.color
 
-  const addToCart = (goCheckout = false) => {
+  const addToCart = () => {
     if (stock <= 0) {
       push({ tone: 'error', message: 'Stok produk sedang habis.' })
       return
@@ -97,13 +98,37 @@ export default function ProductDetailPage() {
       slug: product.slug,
     })
     push({ tone: 'success', message: 'Produk ditambahkan ke keranjang.' })
-    if (goCheckout) {
-      navigate('/cart')
-      return
-    }
     setAdded(true)
     window.clearTimeout(addedTimer.current)
     addedTimer.current = window.setTimeout(() => setAdded(false), 1400)
+  }
+
+  const handleBuyNow = () => {
+    if (stock <= 0) {
+      push({ tone: 'error', message: 'Stok produk sedang habis.' })
+      return
+    }
+    if (product.variants?.length && !variant) {
+      push({ tone: 'error', message: 'Pilih varian terlebih dahulu.' })
+      return
+    }
+    startDirectCheckout({
+      item: {
+        product_id: product.id,
+        variant_id: variant?.id || null,
+        name: product.name,
+        variant_name: variant?.variant_name || null,
+        price,
+        quantity: qty,
+        stock,
+        image_url: selectedImage || images[0] || '',
+        sku: variant?.sku || product.sku || null,
+        slug: product.slug,
+      },
+      profile,
+      navigate,
+      push,
+    })
   }
 
   const onToggleWishlist = async () => {
@@ -202,10 +227,10 @@ export default function ProductDetailPage() {
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <button onClick={() => addToCart(false)} disabled={stock <= 0} aria-live="polite" className="btn btn-primary">
+            <button onClick={addToCart} disabled={stock <= 0} aria-live="polite" className="btn btn-primary">
               {added ? <span key="added" className="animate-pop inline-flex items-center gap-2"><Check size={18} /> Ditambahkan ke Keranjang</span> : <><ShoppingBag size={18} /> Tambah ke Keranjang</>}
             </button>
-            <button onClick={() => addToCart(true)} disabled={stock <= 0} className="btn btn-outline">Beli Sekarang</button>
+            <button onClick={handleBuyNow} disabled={stock <= 0} className="btn btn-outline">Beli Sekarang</button>
             <button onClick={onToggleWishlist} className={`btn btn-ghost ${wished ? 'text-[var(--color-accent)]' : ''}`}>
               <Heart size={18} fill={wished ? 'currentColor' : 'none'} /> {wished ? 'Di Wishlist' : 'Wishlist'}
             </button>

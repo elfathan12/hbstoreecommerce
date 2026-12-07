@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { registerSchema } from '../../schemas'
 import { useAuthStore } from '../../stores/authStore'
 import { useToastStore } from '../../stores/cartStore'
@@ -11,6 +11,9 @@ export default function RegisterPage() {
   const registerUser = useAuthStore((s) => s.register)
   const push = useToastStore((s) => s.push)
   const navigate = useNavigate()
+  const location = useLocation()
+  const from = location.state?.from
+  const buyNowItem = location.state?.buyNowItem
   const [authBanner, setAuthBanner] = useState(null)
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(registerSchema),
@@ -27,7 +30,10 @@ export default function RegisterPage() {
     const res = await registerUser({ username: values.username.trim(), password: values.password, full_name: values.full_name.trim() })
     if (!res.ok) { push({ tone: 'error', message: res.error || 'Registrasi gagal.' }); return }
     push({ tone: 'success', message: 'Akun berhasil dibuat.' })
-    navigate('/account', { replace: true })
+    navigate(from || '/account', {
+      replace: true,
+      state: buyNowItem ? { mode: 'buy_now', buyNowItem } : undefined,
+    })
   }
 
   return (
@@ -64,7 +70,7 @@ export default function RegisterPage() {
             <button type="submit" disabled={isSubmitting} className="btn btn-primary w-full">{isSubmitting ? 'Memproses...' : 'Buat Akun'}</button>
           </form>
 
-          <p className="mt-6 text-sm text-[var(--color-ink-muted)]">Sudah punya akun? <Link to="/login" className="font-semibold text-[var(--color-accent)] hover:text-[var(--color-accent-hover)]">Masuk</Link></p>
+          <p className="mt-6 text-sm text-[var(--color-ink-muted)]">Sudah punya akun? <Link to="/login" state={location.state} className="font-semibold text-[var(--color-accent)] hover:text-[var(--color-accent-hover)]">Masuk</Link></p>
         </div>
         <div className="hidden lg:block bg-[#F7F7F8]">
           <img src={authBanner?.image_url || '/assets/photos/banners/hero-ecosystem.webp'} alt={authBanner?.title || 'HBSTORE'} className="h-full w-full object-cover" loading="lazy" />

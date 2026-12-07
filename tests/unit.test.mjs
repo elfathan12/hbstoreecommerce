@@ -9,6 +9,13 @@ import {
   truncate,
 } from '../src/utils/format.js'
 import { loginSchema, registerSchema, productSchema } from '../src/schemas/index.js'
+import {
+  normalizeBuyNowItem,
+  saveBuyNowItem,
+  loadBuyNowItem,
+  clearBuyNowItem,
+  BUY_NOW_STORAGE_KEY,
+} from '../src/utils/directCheckout.js'
 
 test('slugify formats product names cleanly', () => {
   assert.equal(slugify('iPhone 16 Pro Max 256GB!'), 'iphone-16-pro-max-256gb')
@@ -75,4 +82,37 @@ test('auth and product Zod schemas validate required constraints', () => {
     }).success,
     true,
   )
+})
+
+test('direct checkout helper normalizes, saves, loads, and clears buyNowItem cleanly', () => {
+  const map = new Map()
+  const storage = {
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => map.set(k, String(v)),
+    removeItem: (k) => map.delete(k),
+  }
+
+  assert.equal(normalizeBuyNowItem(null), null)
+  const saved = saveBuyNowItem(
+    {
+      product_id: 'prod-1',
+      name: 'iPhone 16 Pro',
+      price: 20999000,
+      quantity: 5,
+      stock: 3,
+      slug: 'iphone-16-pro',
+    },
+    storage,
+  )
+  assert.equal(saved.quantity, 3)
+  assert.equal(saved.variant_id, null)
+  assert.equal(map.has(BUY_NOW_STORAGE_KEY), true)
+  assert.equal(map.has('hbstore_guest_cart'), false)
+
+  const loaded = loadBuyNowItem(storage)
+  assert.equal(loaded?.product_id, 'prod-1')
+  assert.equal(loaded?.quantity, 3)
+
+  clearBuyNowItem(storage)
+  assert.equal(loadBuyNowItem(storage), null)
 })

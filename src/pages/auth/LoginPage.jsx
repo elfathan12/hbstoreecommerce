@@ -15,6 +15,7 @@ export default function LoginPage() {
   const location = useLocation()
   const [authBanner, setAuthBanner] = useState(null)
   const from = location.state?.from
+  const buyNowItem = location.state?.buyNowItem
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(loginSchema),
     defaultValues: { username: '', password: '' },
@@ -34,7 +35,11 @@ export default function LoginPage() {
     }
     push({ tone: 'success', message: 'Berhasil masuk.' })
     const role = res.profile?.role
-    navigate(from || (role === 'admin' ? '/admin' : '/account'), { replace: true })
+    const target = from || (role === 'admin' ? '/admin' : '/account')
+    navigate(target, {
+      replace: true,
+      state: buyNowItem ? { mode: 'buy_now', buyNowItem } : undefined,
+    })
   }
 
   return (
@@ -63,7 +68,7 @@ export default function LoginPage() {
             <button type="submit" disabled={isSubmitting} className="btn btn-primary w-full">{isSubmitting ? 'Memproses...' : 'Masuk'}</button>
           </form>
 
-          <p className="mt-6 text-sm text-[var(--color-ink-muted)]">Belum punya akun? <Link to="/register" className="font-semibold text-[var(--color-accent)] hover:text-[var(--color-accent-hover)]">Daftar sekarang</Link></p>
+          <p className="mt-6 text-sm text-[var(--color-ink-muted)]">Belum punya akun? <Link to="/register" state={location.state} className="font-semibold text-[var(--color-accent)] hover:text-[var(--color-accent-hover)]">Daftar sekarang</Link></p>
           <p className="mt-3 text-xs leading-6 text-[var(--color-ink-faint)]">
             Lupa password? Hubungi admin melalui halaman <Link to="/contact" className="underline text-[var(--color-ink-muted)]">Kontak</Link> untuk pemulihan akun secara aman.
           </p>

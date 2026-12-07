@@ -1,18 +1,48 @@
-﻿import { useEffect, useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+﻿import { useEffect, useMemo, useRef, useState } from 'react'
+import { useNavigate, useLocation, useSearchParams, Link } from 'react-router-dom'
 import { useAuthStore } from '../../stores/authStore'
 import { useCartStore, useToastStore } from '../../stores/cartStore'
 import { listAddresses } from '../../services/addressService'
 import { listShippingMethods } from '../../services/shippingService'
 import { createOrder, validateVoucher } from '../../services/orderService'
 import { formatCurrency } from '../../utils/format'
+import { saveBuyNowItem, loadBuyNowItem, clearBuyNowItem } from '../../utils/directCheckout'
 
 export default function CheckoutPage() {
   const profile = useAuthStore((s) => s.profile)
   const { selectedItems, clearSelected } = useCartStore()
+  const cartHydrating = useCartStore((s) => s.hydrating)
   const push = useToastStore((s) => s.push)
   const navigate = useNavigate()
-  const items = selectedItems()
+  const location = useLocation()
+  const [searchParams] = useSearchParams()
+  const isDirectCheckout =
+    searchParams.get('mode') === 'buy_now' ||
+    location.state?.mode === 'buy_now' ||
+    Boolean(location.state?.buyNowItem)
+
+  const [buyNowItem, setBuyNowItem] = useState(() => {
+    if (!isDirectCheckout) return null
+    return location.state?.buyNowItem
+      ? saveBuyNowItem(location.state.buyNowItem)
+      : loadBuyNowItem()
+  })
+
+  useEffect(() => {
+    if (!isDirectCheckout) return
+    if (location.state?.buyNowItem) {
+      setBuyNowItem(saveBuyNowItem(location.state.buyNowItem))
+    } else {
+      setBuyNowItem((prev) => prev || loadBuyNowItem())
+    }
+  }, [isDirectCheckout, location.state])
+
+  const cartItems = selectedItems()
+  const items = useMemo(
+    () => (isDirectCheckout ? (buyNowItem ? [buyNowItem] : []) : cartItems),
+    [isDirectCheckout, buyNowItem, cartItems],
+  )
+  const orderCompletedRef = useRef(false)
   const [addresses, setAddresses] = useState([])
   const [addressId, setAddressId] = useState('')
   const [shippingMethods, setShippingMethods] = useState([])
@@ -43,8 +73,10 @@ export default function CheckoutPage() {
   }, [])
 
   useEffect(() => {
-    if (!items.length) navigate('/cart', { replace: true })
-  }, [items.length, navigate])
+    if (orderCompletedRef.current) return
+    if (!isDirectCheckout && cartHydrating) return
+    if (!items.length) navigate(isDirectCheckout ? '/products' : '/cart', { replace: true })
+  }, [items.length, isDirectCheckout, cartHydrating, navigate])
 
   const shipping = shippingMethods.find((m) => m.id === shippingId) || shippingMethods[0] || { id: '', code: 'regular', name: 'Reguler', courier: 'Kurir Reguler', cost: 0 }
   const subtotal = items.reduce((s, i) => s + Number(i.price) * Number(i.quantity), 0)
@@ -103,15 +135,20 @@ export default function CheckoutPage() {
       voucher: appliedVoucher ? { code: appliedVoucher.code } : voucherInput.trim() ? { code: voucherInput.trim().toUpperCase() } : null,
       notes,
     }
-    const { data, error } = await createOrder(payload)
+    const { data, error } = await createOrder({ ...payload, clearCart: !isDirectCheckout })
     setSubmitting(false)
     if (error) {
       push({ tone: 'error', message: error.message || 'Gagal membuat pesanan.' })
       return
     }
-    clearSelected()
+    orderCompletedRef.current = true
+    if (isDirectCheckout) {
+      clearBuyNowItem()
+    } else {
+      clearSelected()
+    }
     push({ tone: 'success', message: 'Pesanan berhasil dibuat.' })
-    navigate(`/order-success/${data.id}`)
+    navigate(`/order-success/${data.id}`, { replace: true })
   }
 
   return (

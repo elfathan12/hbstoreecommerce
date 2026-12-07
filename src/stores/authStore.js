@@ -1,6 +1,7 @@
 ﻿import { create } from 'zustand'
 import { supabase, isSupabaseConfigured } from '../config/supabase'
 import { useCartStore } from './cartStore'
+import { clearBuyNowItem } from '../utils/directCheckout'
 
 const DEMO_ADMIN = { id: 'demo-admin', username: 'admin', full_name: 'Admin HBSTORE', role: 'admin', is_active: true }
 const DEMO_USER = { id: 'demo-user', username: 'pelanggan', full_name: 'Pelanggan Demo', role: 'user', is_active: true }
@@ -38,12 +39,18 @@ export const useAuthStore = create((set, get) => ({
     }
 
     if (!authSubscription) {
-      const { data: sub } = supabase.auth.onAuthStateChange(async (_event, sess) => {
+      const { data: sub } = supabase.auth.onAuthStateChange(async (event, sess) => {
+        if (event === 'INITIAL_SESSION') return
+        if (event === 'TOKEN_REFRESHED') {
+          set({ accessToken: sess?.access_token || null })
+          return
+        }
         if (sess?.user) {
           set({ accessToken: sess.access_token || null })
           await get().loadProfile(sess.user)
         } else {
-          useCartStore.getState().setUserId(null)
+          useCartStore.getState().resetOnLogout()
+          clearBuyNowItem()
           set({ user: null, profile: null, accessToken: null, loading: false })
         }
       })
@@ -59,7 +66,8 @@ export const useAuthStore = create((set, get) => ({
     const { data } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle()
     if (data && data.is_active === false) {
       await supabase.auth.signOut()
-      useCartStore.getState().setUserId(null)
+      useCartStore.getState().resetOnLogout()
+      clearBuyNowItem()
       set({ user: null, profile: null, loading: false })
       return
     }
@@ -134,7 +142,8 @@ export const useAuthStore = create((set, get) => ({
 
   logout: async () => {
     localStorage.removeItem('hbstore_demo_auth')
-    useCartStore.getState().setUserId(null)
+    useCartStore.getState().resetOnLogout()
+    clearBuyNowItem()
     if (isSupabaseConfigured) await supabase.auth.signOut()
     set({ user: null, profile: null, accessToken: null })
   },
