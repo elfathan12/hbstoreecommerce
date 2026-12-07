@@ -52,7 +52,7 @@ export default function AccountProfilePage() {
 
   return (
     <div className="space-y-6">
-      <div className="card-surface p-6">
+      <div data-reveal className="card-surface p-6">
         <h2 className="text-lg font-semibold text-[var(--color-ink)]">Profil</h2>
         <p className="mt-1 text-sm text-[var(--color-ink-muted)]">Perbarui informasi dasar akun Anda.</p>
         <form onSubmit={profileForm.handleSubmit(saveProfile)} className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -76,7 +76,7 @@ export default function AccountProfilePage() {
         </form>
       </div>
 
-      <div className="card-surface p-6">
+      <div data-reveal className="card-surface p-6">
         <h2 className="text-lg font-semibold text-[var(--color-ink)]">Ganti Password</h2>
         <p className="mt-1 text-sm text-[var(--color-ink-muted)]">Gunakan password minimal 8 karakter dengan kombinasi huruf dan angka.</p>
         <form onSubmit={passForm.handleSubmit(savePassword)} className="mt-6 grid gap-5 sm:grid-cols-2 max-w-2xl">

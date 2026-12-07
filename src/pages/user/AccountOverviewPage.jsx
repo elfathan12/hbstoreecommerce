@@ -28,7 +28,7 @@ export default function AccountOverviewPage() {
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((s)=>{ const Icon=s.icon; return (
-          <div key={s.label} className="card-surface p-5">
+          <div key={s.label} className="card-surface card-hover p-5">
             <div className="flex items-center justify-between gap-3">
               <p className="text-sm text-[var(--color-ink-muted)]">{s.label}</p>
               <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)]"><Icon size={17}/></div>
@@ -38,7 +38,7 @@ export default function AccountOverviewPage() {
         )})}
       </div>
 
-      <div className="card-surface p-6">
+      <div data-reveal className="card-surface p-6">
         <div className="flex items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-semibold text-[var(--color-ink)]">Pesanan Terbaru</h2>

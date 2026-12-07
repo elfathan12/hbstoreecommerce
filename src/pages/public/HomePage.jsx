@@ -6,7 +6,7 @@ import { listCategories } from '../../services/categoryService'
 import { listBanners } from '../../services/bannerService'
 import ProductCard from '../../components/product/ProductCard'
 import { SectionHeading, CategoryCard, BannerCTA } from '../../components/common/Sections'
-import { PageLoading } from '../../components/common/States'
+import { PageLoading, ProductGridSkeleton } from '../../components/common/States'
 
 const valueProps = [
   { icon: BadgeCheck, title: 'Khusus Produk Apple', desc: 'Fokus pada iPhone, iPad, Mac, Watch, AirPods, dan aksesoris pilihan.' },
@@ -53,17 +53,17 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="border-b border-[var(--color-line)] bg-white">
+      <section className="hero-stage border-b border-[rgba(23,23,23,0.06)]">
         <div className="container-page py-6 sm:py-8">
-          <div className="relative overflow-hidden rounded-[28px] border border-[var(--color-line)] bg-[#F7F7F8] shadow-[var(--shadow-soft)]">
+          <div className="hero-glass-frame relative overflow-hidden rounded-[30px] p-2 sm:p-2.5 animate-fade-up">
             <img
               src="/assets/banners/iphone-18.svg"
               alt="iPhone 18 Pro - HBSTORE"
-              className="h-[260px] w-full object-cover sm:h-[380px] lg:h-[520px]"
+              className="h-[260px] w-full rounded-[22px] object-cover sm:h-[380px] lg:h-[520px]"
               loading="eager"
             />
           </div>
-          <div className="mx-auto mt-8 max-w-3xl text-center">
+          <div className="mx-auto mt-8 max-w-3xl text-center stagger-appear">
             <span className="section-kicker">HBSTORE</span>
             <h1 className="heading-display text-[var(--color-ink)]">
               {heroBanner?.title || 'Perangkat Apple premium untuk gaya hidup modern.'}
@@ -77,12 +77,10 @@ export default function HomePage() {
               </Link>
               <Link to="/promo" className="btn btn-outline">Lihat Promo</Link>
             </div>
-            <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-[var(--color-ink-muted)]">
-              <span>Produk Apple pilihan</span>
-              <span className="hidden sm:inline text-[#D0D0D4]">·</span>
-              <span>Pembayaran terverifikasi</span>
-              <span className="hidden sm:inline text-[#D0D0D4]">·</span>
-              <span>Pengiriman terpantau</span>
+            <div className="mt-8 flex flex-wrap justify-center gap-2.5">
+              <span className="glass-pill rounded-full px-3.5 py-1.5 text-xs sm:text-[13px] font-medium text-[var(--color-ink-muted)]">Produk Apple pilihan</span>
+              <span className="glass-pill rounded-full px-3.5 py-1.5 text-xs sm:text-[13px] font-medium text-[var(--color-ink-muted)]">Pembayaran terverifikasi</span>
+              <span className="glass-pill rounded-full px-3.5 py-1.5 text-xs sm:text-[13px] font-medium text-[var(--color-ink-muted)]">Pengiriman terpantau</span>
             </div>
           </div>
         </div>
@@ -109,7 +107,7 @@ export default function HomePage() {
       <section className="section-pad pt-0">
         <div className="container-page">
           <SectionHeading kicker="Pilihan HBSTORE" title="Produk unggulan" description="Pilihan produk Apple yang layak jadi sorotan utama toko Anda." action={<Link to="/products?featured=1" className="btn btn-ghost">Lihat produk <ArrowRight size={16} /></Link>} />
-          {loading ? <PageLoading /> : featured.length ? (
+          {loading ? <ProductGridSkeleton count={4} /> : featured.length ? (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {featured.map((p) => <ProductCard key={p.id} product={p} />)}
             </div>
@@ -142,7 +140,7 @@ export default function HomePage() {
       <section className="section-pad">
         <div className="container-page">
           <SectionHeading kicker="Terbaru" title="Produk terbaru di HBSTORE" description="Koleksi terbaru yang siap dikelola dan ditampilkan dari sistem." action={<Link to="/products?sort=newest" className="btn btn-ghost">Semua produk <ArrowRight size={16} /></Link>} />
-          {loading ? <PageLoading /> : latest.length ? (
+          {loading ? <ProductGridSkeleton count={8} /> : latest.length ? (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {latest.map((p) => <ProductCard key={p.id} product={p} />)}
             </div>
@@ -156,15 +154,15 @@ export default function HomePage() {
       </section>
 
       {/* Value props */}
-      <section className="border-y border-[var(--color-line)] bg-[var(--color-bg-soft)] section-pad">
+      <section className="ambient-band border-y border-[rgba(23,23,23,0.07)] section-pad">
         <div className="container-page">
           <SectionHeading align="center" kicker="Kenapa HBSTORE" title="Pengalaman belanja yang rapi dan terpercaya" description="Didesain untuk kebutuhan toko Apple modern: fokus produk, checkout jelas, dan pengelolaan admin yang aman." />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {valueProps.map((v) => {
               const Icon = v.icon
               return (
-                <div key={v.title} className="rounded-2xl border border-[var(--color-line)] bg-white p-6">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)]"><Icon size={20} /></div>
+                <div key={v.title} data-reveal className="group glass-card card-hover rounded-2xl p-6">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"><Icon size={20} /></div>
                   <h3 className="mt-5 text-base font-semibold text-[var(--color-ink)]">{v.title}</h3>
                   <p className="mt-2 text-sm leading-7 text-[var(--color-ink-muted)]">{v.desc}</p>
                 </div>
@@ -177,7 +175,7 @@ export default function HomePage() {
       {/* Ecosystem */}
       <section className="section-pad">
         <div className="container-page">
-          <div className="grid items-center gap-8 overflow-hidden rounded-[28px] border border-[var(--color-line)] bg-white lg:grid-cols-2">
+          <div data-reveal className="glass-banner grid items-center gap-8 overflow-hidden rounded-[28px] lg:grid-cols-2">
             <div className="min-h-[280px] h-full bg-[#F7F7F8]">
               <img src={ecosystemBanner?.image_url || '/assets/photos/banners/hero-ecosystem.webp'} alt={ecosystemBanner?.title || 'Ekosistem Apple'} className="h-full w-full object-cover" loading="lazy" />
             </div>

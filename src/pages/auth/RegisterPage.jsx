@@ -32,7 +32,7 @@ export default function RegisterPage() {
 
   return (
     <div className="container-page py-12 sm:py-16">
-      <div className="mx-auto grid max-w-5xl overflow-hidden rounded-[28px] border border-[var(--color-line)] bg-white shadow-[var(--shadow-soft)] lg:grid-cols-2">
+      <div className="glass-float mx-auto grid max-w-5xl overflow-hidden rounded-[28px] lg:grid-cols-2 animate-fade-up">
         <div className="px-6 py-10 sm:px-10 sm:py-12">
           <Link to="/"><img src="/assets/branding/logo-horizontal.svg" alt="HBSTORE" className="h-9 w-auto" /></Link>
           <span className="section-kicker mt-8">Buat akun</span>

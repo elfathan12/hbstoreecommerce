@@ -25,27 +25,27 @@ export default function PaymentSuccessPage() {
 
   return (
     <div className="container-page py-12 sm:py-16">
-      <div className="mx-auto max-w-3xl card-surface p-6 sm:p-10">
+      <div className="mx-auto max-w-3xl glass-float p-6 sm:p-10 animate-fade-up">
         <div className="text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#ECF7F1] text-[#2E8B57]">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#ECF7F1] text-[#2E8B57] animate-pop">
             <CheckCircle2 size={30} />
           </div>
-          <span className="section-kicker mt-6">{isPaid ? 'Pembayaran Terverifikasi' : 'Bukti Pembayaran Diterima'}</span>
+          <span className="section-kicker mt-6">{isPaid ? 'Pembayaran Terverifikasi' : 'Verifikasi Pembayaran Otomatis'}</span>
           <h1 className="heading-2 text-[var(--color-ink)]">
-            {isPaid ? 'Pembayaran Berhasil!' : 'Bukti Pembayaran Terkirim!'}
+            {isPaid ? 'Pembayaran Berhasil!' : 'Pembayaran Sedang Diverifikasi'}
           </h1>
           <p className="mt-3 body-text">
             {isPaid
-              ? 'Terima kasih. Pembayaran pesanan Anda telah dikonfirmasi admin dan pesanan sedang diproses.'
-              : 'Terima kasih. Bukti pembayaran Anda sedang menunggu verifikasi oleh admin.'}
+              ? 'Terima kasih. Pembayaran pesanan Anda telah terverifikasi dan pesanan sedang diproses.'
+              : 'Terima kasih. Status pembayaran pesanan Anda sedang diverifikasi secara otomatis oleh sistem.'}
           </p>
         </div>
 
         {order && (
-          <div className="mt-8 rounded-2xl border border-[var(--color-line)] bg-[var(--color-bg-soft)] p-6">
+          <div className="glass-subtle mt-8 rounded-2xl p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-line)] pb-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-accent)]">Bukti Pembayaran</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-accent)]">Rincian Transaksi</p>
                 <p className="mt-1 text-lg font-bold text-[var(--color-ink)]">{order.order_number}</p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -94,7 +94,7 @@ export default function PaymentSuccessPage() {
                   <span>Total</span><span>{formatCurrency(order.total)}</span>
                 </div>
                 <p className="pt-2 text-xs text-[var(--color-ink-faint)]">
-                  Metode: Transfer Bank Manual · Waktu: {formatDateTime(order.payment?.paid_at || order.updated_at)}
+                  Metode: Pembayaran Online Aman · Waktu: {formatDateTime(order.payment?.paid_at || order.updated_at)}
                 </p>
               </div>
             </div>

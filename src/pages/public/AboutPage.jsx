@@ -28,23 +28,23 @@ export default function AboutPage() {
 
   return (
     <div>
-      <section className="border-b border-[var(--color-line)] bg-[#F7F7F8]">
+      <section className="ambient-band border-b border-[rgba(23,23,23,0.07)]">
         <div className="container-page grid items-center gap-8 py-10 lg:grid-cols-2 lg:py-14">
-          <div>
+          <div className="stagger-appear">
             <span className="section-kicker">Tentang HBSTORE</span>
             <h1 className="heading-1 text-[var(--color-ink)]">Produk Apple baru & second terpercaya, berbasis di Medan.</h1>
             <p className="mt-5 body-text max-w-xl">HBSTORE adalah toko online khusus produk Apple. Kami menghadirkan pengalaman belanja yang bersih, mudah, dan terpercaya — dari memilih produk hingga memantau pesanan.</p>
             <div className="mt-8"><Link to="/products" className="btn btn-primary">Jelajahi Produk</Link></div>
           </div>
-          <div className="overflow-hidden rounded-[28px] border border-[var(--color-line)] bg-white shadow-[var(--shadow-soft)]">
-            <img src={heroBanner?.image_url || '/assets/photos/banners/hero-ecosystem.webp'} alt={heroBanner?.title || 'Produk Apple HBSTORE'} className="h-full w-full object-cover" loading="lazy" />
+          <div className="hero-glass-frame overflow-hidden rounded-[28px] p-2 animate-fade-up">
+            <img src={heroBanner?.image_url || '/assets/photos/banners/hero-ecosystem.webp'} alt={heroBanner?.title || 'Produk Apple HBSTORE'} className="h-full w-full rounded-[20px] object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.015]" loading="lazy" />
           </div>
         </div>
       </section>
 
       <section className="section-pad">
         <div className="container-page">
-          <div className="max-w-3xl">
+          <div data-reveal className="max-w-3xl">
             <span className="section-kicker">Cerita Kami</span>
             <h2 className="heading-2 text-[var(--color-ink)]">Pilihan Apple yang jelas, jujur, dan mudah dijangkau.</h2>
             <p className="mt-4 body-text">HBSTORE dibuat untuk memudahkan pelanggan menemukan produk Apple dalam satu tempat. Mulai dari iPhone, iPad, MacBook, Apple Watch, AirPods, hingga aksesoris pendukung — semuanya dikelola dalam katalog yang rapi dan mudah dijelajahi.</p>
@@ -57,8 +57,8 @@ export default function AboutPage() {
         <div className="container-page">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => { const Icon = v.icon; return (
-              <div key={v.title} className="card-surface p-6">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)]"><Icon size={20} /></div>
+              <div key={v.title} className="group card-surface card-hover p-6">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"><Icon size={20} /></div>
                 <h3 className="mt-5 text-base font-semibold text-[var(--color-ink)]">{v.title}</h3>
                 <p className="mt-2 text-sm leading-7 text-[var(--color-ink-muted)]">{v.desc}</p>
               </div>
@@ -69,7 +69,7 @@ export default function AboutPage() {
 
       <section className="pb-16">
         <div className="container-page">
-          <div className="overflow-hidden rounded-[28px] border border-[var(--color-line)] bg-[var(--color-bg-soft)]">
+          <div data-reveal className="glass-banner overflow-hidden rounded-[28px]">
             <div className="grid items-center lg:grid-cols-2">
               <div className="px-6 py-10 sm:px-10">
                 <span className="section-kicker">Komitmen</span>
@@ -80,7 +80,7 @@ export default function AboutPage() {
                   <Link to="/products" className="btn btn-outline">Lihat Produk</Link>
                 </div>
               </div>
-              <div className="min-h-[280px] h-full"><img src={(aboutBanner || ecosystemBanner)?.image_url || '/assets/photos/banners/about-banner.webp'} alt={(aboutBanner || ecosystemBanner)?.title || 'HBSTORE'} className="h-full w-full object-cover" loading="lazy" /></div>
+              <div className="min-h-[280px] h-full overflow-hidden"><img src={(aboutBanner || ecosystemBanner)?.image_url || '/assets/photos/banners/about-banner.webp'} alt={(aboutBanner || ecosystemBanner)?.title || 'HBSTORE'} className="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.015]" loading="lazy" /></div>
             </div>
           </div>
         </div>

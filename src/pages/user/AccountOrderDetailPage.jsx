@@ -25,7 +25,7 @@ export default function AccountOrderDetailPage() {
 
   return (
     <div className="space-y-6">
-      <div className="card-surface p-6">
+      <div data-reveal className="card-surface p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-sm text-[var(--color-ink-muted)]">Detail Pesanan</p>
@@ -38,13 +38,13 @@ export default function AccountOrderDetailPage() {
           </div>
         </div>
         <div className="mt-5 flex flex-wrap gap-3">
-          <MidtransPayButton order={order} onPaid={refreshAfterPayment} onPending={refreshAfterPayment} className="btn-sm" />
+          <MidtransPayButton order={order} onPaid={refreshAfterPayment} onPending={refreshAfterPayment} className="btn-sm" label="Lanjutkan Pembayaran" />
           <Link to={`/tracking/${order.id}`} className="btn btn-outline btn-sm">Lacak Pesanan</Link>
         </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
-        <div className="card-surface p-6">
+        <div data-reveal className="card-surface p-6">
           <h3 className="text-base font-semibold text-[var(--color-ink)]">Item Pesanan</h3>
           <div className="mt-4 divide-y divide-[var(--color-line-soft)]">
             {(order.items||[]).map((item)=>(
@@ -64,7 +64,7 @@ export default function AccountOrderDetailPage() {
         </div>
 
         <div className="space-y-6">
-          <div className="card-surface p-6">
+          <div data-reveal className="card-surface p-6">
             <h3 className="text-base font-semibold text-[var(--color-ink)]">Ringkasan Pembayaran</h3>
             <div className="mt-4 space-y-3 text-sm">
               <div className="flex justify-between"><span className="text-[var(--color-ink-muted)]">Subtotal</span><span>{formatCurrency(order.subtotal)}</span></div>
@@ -73,7 +73,7 @@ export default function AccountOrderDetailPage() {
               <div className="flex justify-between border-t border-[var(--color-line)] pt-3 font-semibold text-[var(--color-ink)]"><span>Total</span><span>{formatCurrency(order.total)}</span></div>
             </div>
           </div>
-          <div className="card-surface p-6">
+          <div data-reveal className="card-surface p-6">
             <h3 className="text-base font-semibold text-[var(--color-ink)]">Alamat Pengiriman</h3>
             <div className="mt-4 text-sm leading-7 text-[var(--color-ink-muted)]">
               <p className="font-medium text-[var(--color-ink)]">{addr.recipient_name || '-'} {addr.phone ? `· ${addr.phone}` : ''}</p>

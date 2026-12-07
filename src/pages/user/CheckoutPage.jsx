@@ -120,7 +120,7 @@ export default function CheckoutPage() {
       <h1 className="heading-2 text-[var(--color-ink)]">Selesaikan pesanan</h1>
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
         <div className="space-y-6">
-          <section className="card-surface p-6">
+          <section data-reveal className="glass-card p-6">
             <div className="flex items-center justify-between gap-4">
               <h2 className="text-lg font-semibold text-[var(--color-ink)]">Alamat Pengiriman</h2>
               <Link to="/account/addresses" className="text-sm font-semibold text-[var(--color-accent)]">Kelola alamat</Link>
@@ -128,7 +128,7 @@ export default function CheckoutPage() {
             {addresses.length ? (
               <div className="mt-4 space-y-3">
                 {addresses.map((a) => (
-                  <label key={a.id} className={`flex cursor-pointer gap-3 rounded-xl border p-4 ${addressId === a.id ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)]/30' : 'border-[var(--color-line)]'}`}>
+                  <label key={a.id} className={`chip-interactive flex cursor-pointer gap-3 rounded-xl p-4 ${addressId === a.id ? 'glass-chip-active text-[var(--color-ink)]' : 'glass-subtle hover:bg-white/80'}`}>
                     <input type="radio" name="address" checked={addressId === a.id} onChange={() => setAddressId(a.id)} className="mt-1 accent-[var(--color-accent)]" />
                     <div className="text-sm">
                       <p className="font-semibold text-[var(--color-ink)]">{a.label} {a.is_default && <span className="ml-2 badge badge-muted">Utama</span>}</p>
@@ -139,17 +139,17 @@ export default function CheckoutPage() {
                 ))}
               </div>
             ) : (
-              <div className="mt-4 rounded-xl border border-dashed border-[#D7D7DB] bg-[var(--color-bg-soft)] p-5 text-sm text-[var(--color-ink-muted)]">
+              <div className="glass-subtle mt-4 rounded-xl border border-dashed border-[#D7D7DB] p-5 text-sm text-[var(--color-ink-muted)]">
                 Belum ada alamat. <Link to="/account/addresses" className="font-semibold text-[var(--color-accent)]">Tambah alamat</Link> dulu agar pesanan bisa diproses.
               </div>
             )}
           </section>
 
-          <section className="card-surface p-6">
+          <section data-reveal className="glass-card p-6">
             <h2 className="text-lg font-semibold text-[var(--color-ink)]">Metode Pengiriman</h2>
             <div className="mt-4 space-y-3">
               {shippingMethods.map((m) => (
-                <label key={m.id} className={`flex cursor-pointer items-center justify-between gap-4 rounded-xl border p-4 ${shippingId === m.id ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)]/30' : 'border-[var(--color-line)]'}`}>
+                <label key={m.id} className={`chip-interactive flex cursor-pointer items-center justify-between gap-4 rounded-xl p-4 ${shippingId === m.id ? 'glass-chip-active text-[var(--color-ink)]' : 'glass-subtle hover:bg-white/80'}`}>
                   <div className="flex gap-3">
                     <input type="radio" name="shipping" checked={shippingId === m.id} onChange={() => setShippingId(m.id)} className="mt-1 accent-[var(--color-accent)]" />
                     <div>
@@ -166,7 +166,7 @@ export default function CheckoutPage() {
             </div>
           </section>
 
-          <section className="card-surface p-6">
+          <section data-reveal className="glass-card p-6">
             <h2 className="text-lg font-semibold text-[var(--color-ink)]">Catatan & Voucher</h2>
             <div className="mt-4 grid gap-4">
               <div>
@@ -189,7 +189,7 @@ export default function CheckoutPage() {
           </section>
         </div>
 
-        <div className="card-surface h-fit p-6 lg:sticky lg:top-24">
+        <div className="glass-float h-fit p-6 lg:sticky lg:top-24 animate-fade-up">
           <h2 className="text-lg font-semibold text-[var(--color-ink)]">Ringkasan Pesanan</h2>
           <div className="mt-5 space-y-4">
             {items.map((item) => (
@@ -213,7 +213,7 @@ export default function CheckoutPage() {
             <span className="text-xl font-bold text-[var(--color-ink)]">{formatCurrency(total)}</span>
           </div>
           <button onClick={placeOrder} disabled={submitting || !items.length} className="btn btn-primary w-full mt-6">{submitting ? 'Memproses...' : 'Buat Pesanan'}</button>
-          <p className="mt-3 text-xs leading-6 text-[var(--color-ink-faint)]">Setelah pesanan dibuat, Anda akan diarahkan untuk membayar secara otomatis melalui Midtrans. Total akhir divalidasi oleh sistem.</p>
+          <p className="mt-3 text-xs leading-6 text-[var(--color-ink-faint)]">Setelah pesanan dibuat, Anda dapat langsung menyelesaikan pembayaran online yang aman (QRIS, Virtual Account, E-Wallet &amp; Kartu). Total akhir divalidasi oleh sistem.</p>
         </div>
       </div>
     </div>

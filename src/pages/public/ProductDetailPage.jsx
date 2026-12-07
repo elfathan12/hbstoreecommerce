@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { Minus, Plus, ShoppingBag, Heart, Shield, Truck, Check } from 'lucide-react'
 import { getProductBySlug, listProducts } from '../../services/productService'
@@ -19,9 +19,13 @@ export default function ProductDetailPage() {
   const [selectedVariantId, setSelectedVariantId] = useState('')
   const [qty, setQty] = useState(1)
   const [wished, setWished] = useState(false)
+  const [added, setAdded] = useState(false)
+  const addedTimer = useRef(0)
   const addItem = useCartStore((s) => s.addItem)
   const push = useToastStore((s) => s.push)
   const profile = useAuthStore((s) => s.profile)
+
+  useEffect(() => () => window.clearTimeout(addedTimer.current), [])
 
   useEffect(() => {
     let mounted = true
@@ -93,7 +97,13 @@ export default function ProductDetailPage() {
       slug: product.slug,
     })
     push({ tone: 'success', message: 'Produk ditambahkan ke keranjang.' })
-    if (goCheckout) navigate('/cart')
+    if (goCheckout) {
+      navigate('/cart')
+      return
+    }
+    setAdded(true)
+    window.clearTimeout(addedTimer.current)
+    addedTimer.current = window.setTimeout(() => setAdded(false), 1400)
   }
 
   const onToggleWishlist = async () => {
@@ -127,7 +137,7 @@ export default function ProductDetailPage() {
 
   return (
     <div className="container-page py-8 sm:py-10">
-      <div className="mb-6 flex flex-wrap items-center gap-2 text-sm text-[var(--color-ink-muted)]">
+      <div className="mb-6 flex flex-wrap items-center gap-2 text-sm text-[var(--color-ink-muted)] animate-fade-up">
         <Link to="/" className="hover:text-[var(--color-ink)]">Home</Link><span>/</span>
         <Link to="/products" className="hover:text-[var(--color-ink)]">Produk</Link>
         {product.category && <><span>/</span><Link to={`/products?category=${product.category.slug}`} className="hover:text-[var(--color-ink)]">{product.category.name}</Link></>}
@@ -136,24 +146,24 @@ export default function ProductDetailPage() {
 
       <div className="grid gap-10 lg:grid-cols-2">
         <div>
-          <div className="overflow-hidden rounded-[24px] border border-[var(--color-line)] bg-[#F7F7F8] aspect-square">
-            <img src={selectedImage || images[0] || '/assets/photos/categories/category-iphone.webp'} alt={product.name} className="h-full w-full object-cover" />
+          <div className="hero-glass-frame overflow-hidden rounded-[26px] p-2 aspect-square animate-fade-up">
+            <img key={selectedImage || images[0] || 'fallback'} src={selectedImage || images[0] || '/assets/photos/categories/category-iphone.webp'} alt={product.name} className="media-swap h-full w-full rounded-[18px] object-cover" />
           </div>
           {images.length > 1 && (
             <div className="mt-4 grid grid-cols-5 gap-3">
               {images.slice(0, 5).map((img, i) => (
-                <button key={i} onClick={() => setSelectedImage(img)} className={`overflow-hidden rounded-xl border aspect-square bg-[#F7F7F8] ${selectedImage === img ? 'border-[var(--color-accent)] ring-2 ring-[rgba(91,60,196,0.12)]' : 'border-[var(--color-line)]'}`}>
-                  <img src={img} alt={`${product.name} ${i + 1}`} className="h-full w-full object-cover" loading="lazy" />
+                <button key={i} onClick={() => setSelectedImage(img)} className={`chip-interactive card-media group overflow-hidden rounded-xl aspect-square ${selectedImage === img ? 'ring-2 ring-[var(--color-accent)] shadow-[0_4px_14px_-4px_rgba(91,60,196,0.28)]' : 'glass-pill opacity-85 hover:opacity-100'}`}>
+                  <img src={img} alt={`${product.name} ${i + 1}`} className="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]" loading="lazy" />
                 </button>
               ))}
             </div>
           )}
         </div>
 
-        <div>
+        <div className="stagger-appear">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-accent)]">{product.category?.name || 'Apple Product'}</p>
-            {condition && <span className="badge badge-muted">{condition}</span>}
+            {condition && <span className="badge badge-glass">{condition}</span>}
             {batteryHealth !== null && batteryHealth !== undefined && <span className="badge badge-accent">Battery Health {batteryHealth}%</span>}
           </div>
           <h1 className="mt-3 heading-1 text-[var(--color-ink)]">{product.name}</h1>
@@ -169,7 +179,7 @@ export default function ProductDetailPage() {
               <p className="field-label">Pilih Varian</p>
               <div className="flex flex-wrap gap-3">
                 {product.variants.map((v) => (
-                  <button key={v.id} onClick={() => { setSelectedVariantId(v.id); setQty(1) }} className={`rounded-xl border px-4 py-3 text-sm font-medium transition ${selectedVariantId === v.id ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)] text-[var(--color-accent)]' : 'border-[var(--color-line)] text-[var(--color-ink-muted)] hover:border-[#CFCFD4]'}`}>
+                  <button key={v.id} onClick={() => { setSelectedVariantId(v.id); setQty(1) }} className={`chip-interactive rounded-xl px-4 py-3 text-sm font-medium ${selectedVariantId === v.id ? 'glass-chip-active' : 'glass-pill text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'}`}>
                     {v.variant_name}
                   </button>
                 ))}
@@ -180,10 +190,10 @@ export default function ProductDetailPage() {
           <div className="mt-7 flex flex-wrap items-center gap-5">
             <div>
               <p className="field-label">Jumlah</p>
-              <div className="inline-flex items-center rounded-xl border border-[var(--color-line)] bg-white">
-                <button className="inline-flex h-11 w-11 items-center justify-center text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Kurangi"><Minus size={16} /></button>
-                <span className="w-10 text-center text-sm font-semibold">{qty}</span>
-                <button className="inline-flex h-11 w-11 items-center justify-center text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]" onClick={() => setQty((q) => Math.min(stock || 999, q + 1))} aria-label="Tambah"><Plus size={16} /></button>
+              <div className="glass-subtle inline-flex items-center rounded-xl">
+                <button className="inline-flex h-11 w-11 items-center justify-center rounded-l-xl text-[var(--color-ink-muted)] transition-[color,background-color,scale] duration-150 hover:bg-white/80 hover:text-[var(--color-ink)] active:scale-[0.96]" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Kurangi"><Minus size={16} /></button>
+                <span key={qty} className="animate-pop w-10 text-center text-sm font-semibold">{qty}</span>
+                <button className="inline-flex h-11 w-11 items-center justify-center rounded-r-xl text-[var(--color-ink-muted)] transition-[color,background-color,scale] duration-150 hover:bg-white/80 hover:text-[var(--color-ink)] active:scale-[0.96]" onClick={() => setQty((q) => Math.min(stock || 999, q + 1))} aria-label="Tambah"><Plus size={16} /></button>
               </div>
             </div>
             <div className="pt-6 text-sm">
@@ -192,14 +202,16 @@ export default function ProductDetailPage() {
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <button onClick={() => addToCart(false)} disabled={stock <= 0} className="btn btn-primary"><ShoppingBag size={18} /> Tambah ke Keranjang</button>
+            <button onClick={() => addToCart(false)} disabled={stock <= 0} aria-live="polite" className="btn btn-primary">
+              {added ? <span key="added" className="animate-pop inline-flex items-center gap-2"><Check size={18} /> Ditambahkan ke Keranjang</span> : <><ShoppingBag size={18} /> Tambah ke Keranjang</>}
+            </button>
             <button onClick={() => addToCart(true)} disabled={stock <= 0} className="btn btn-outline">Beli Sekarang</button>
             <button onClick={onToggleWishlist} className={`btn btn-ghost ${wished ? 'text-[var(--color-accent)]' : ''}`}>
               <Heart size={18} fill={wished ? 'currentColor' : 'none'} /> {wished ? 'Di Wishlist' : 'Wishlist'}
             </button>
           </div>
 
-          <div className="mt-8 grid gap-3 rounded-2xl border border-[var(--color-line)] bg-[var(--color-bg-soft)] p-5 sm:grid-cols-2">
+          <div className="glass-subtle mt-8 grid gap-3 rounded-2xl p-5 sm:grid-cols-2">
             <div className="flex gap-3 text-sm text-[var(--color-ink-muted)]"><Shield size={18} className="mt-0.5 shrink-0 text-[var(--color-accent)]" /><span>{product.warranty_info || 'Informasi garansi ditampilkan sesuai data produk.'}</span></div>
             <div className="flex gap-3 text-sm text-[var(--color-ink-muted)]"><Truck size={18} className="mt-0.5 shrink-0 text-[var(--color-accent)]" /><span>Pengiriman dan pelacakan pesanan tersedia setelah checkout.</span></div>
           </div>
@@ -207,11 +219,11 @@ export default function ProductDetailPage() {
       </div>
 
       <div className="mt-14 grid gap-8 lg:grid-cols-[1fr_0.9fr]">
-        <div>
+        <div data-reveal>
           <h2 className="heading-3 text-[var(--color-ink)]">Deskripsi Produk</h2>
           <div className="mt-4 whitespace-pre-line body-text">{product.description || product.short_description || 'Deskripsi produk belum ditambahkan.'}</div>
         </div>
-        <div className="card-surface p-6">
+        <div data-reveal className="glass-float p-6">
           <h2 className="heading-3 text-[var(--color-ink)]">Spesifikasi</h2>
           <div className="mt-4 space-y-0">
             {structuredSpecs.length ? structuredSpecs.map(([k, v]) => (

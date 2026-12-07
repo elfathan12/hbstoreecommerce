@@ -15,16 +15,24 @@ function save(key, value) {
   } catch {}
 }
 
-export const useToastStore = create((set) => ({
-  toasts: [],
-  push: (toast) => {
-    const id = Date.now() + Math.random()
-    const item = { id, tone: 'info', duration: 3200, ...toast }
-    set((s) => ({ toasts: [...s.toasts, item] }))
-    setTimeout(() => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })), item.duration)
-  },
-  remove: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
-}))
+export const useToastStore = create((set) => {
+  // Toast diberi state `leaving` sesaat sebelum dihapus agar animasi keluar dapat diputar.
+  const EXIT_MS = 260
+  const dismiss = (id) => {
+    set((s) => ({ toasts: s.toasts.map((t) => (t.id === id ? { ...t, leaving: true } : t)) }))
+    setTimeout(() => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })), EXIT_MS)
+  }
+  return {
+    toasts: [],
+    push: (toast) => {
+      const id = Date.now() + Math.random()
+      const item = { id, tone: 'info', duration: 3200, ...toast, leaving: false }
+      set((s) => ({ toasts: [...s.toasts, item] }))
+      setTimeout(() => dismiss(id), Math.max(0, item.duration - EXIT_MS))
+    },
+    remove: (id) => dismiss(id),
+  }
+})
 
 export const useCartStore = create((set, get) => ({
   items: load('hbstore_cart', []),

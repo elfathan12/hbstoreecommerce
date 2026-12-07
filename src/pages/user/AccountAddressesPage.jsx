@@ -7,6 +7,7 @@ import { listAddresses, upsertAddress, deleteAddress } from '../../services/addr
 import { useAuthStore } from '../../stores/authStore'
 import { useToastStore } from '../../stores/cartStore'
 import { EmptyState } from '../../components/common/States'
+import { usePresence } from '../../hooks/useMotion'
 
 const empty = { label:'Rumah', recipient_name:'', phone:'', address_line:'', city:'', province:'', postal_code:'', is_default:false }
 
@@ -16,6 +17,7 @@ export default function AccountAddressesPage() {
   const [addresses, setAddresses] = useState([])
   const [editing, setEditing] = useState(null)
   const [showForm, setShowForm] = useState(false)
+  const formPanel = usePresence(showForm, 300)
   const { register, handleSubmit, reset, formState:{errors, isSubmitting} } = useForm({ resolver: zodResolver(addressSchema), defaultValues: empty })
 
   const load = async () => { if(!profile?.id) return; const r = await listAddresses(profile.id); setAddresses(r.data||[]) }
@@ -39,7 +41,7 @@ export default function AccountAddressesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="card-surface p-6">
+      <div data-reveal className="glass-card p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-lg font-semibold text-[var(--color-ink)]">Alamat Pengiriman</h2>
@@ -48,8 +50,8 @@ export default function AccountAddressesPage() {
           <button onClick={openNew} className="btn btn-primary btn-sm"><Plus size={16}/> Tambah Alamat</button>
         </div>
 
-        {showForm && (
-          <form onSubmit={handleSubmit(onSubmit)} className="mt-6 rounded-2xl border border-[var(--color-line)] bg-[var(--color-bg-soft)] p-5">
+        {formPanel.mounted && (
+          <form onSubmit={handleSubmit(onSubmit)} className={`glass-subtle mt-6 rounded-2xl p-5 ${formPanel.closing ? 'panel-leave' : 'panel-enter'}`}>
             <h3 className="text-base font-semibold text-[var(--color-ink)]">{editing ? 'Edit Alamat' : 'Alamat Baru'}</h3>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div><label className="field-label">Label</label><input className={`input-field ${errors.label?'input-error':''}`} placeholder="Rumah / Kantor" {...register('label')} />{errors.label&&<p className="field-error">{errors.label.message}</p>}</div>
@@ -72,7 +74,7 @@ export default function AccountAddressesPage() {
       {addresses.length ? (
         <div className="grid gap-4 md:grid-cols-2">
           {addresses.map((a)=>(
-            <div key={a.id} className="card-surface p-5">
+            <div key={a.id} className="card-surface card-hover p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
@@ -83,8 +85,8 @@ export default function AccountAddressesPage() {
                   <p className="text-sm text-[var(--color-ink-muted)]">{a.phone}</p>
                 </div>
                 <div className="flex gap-1">
-                  <button onClick={()=>openEdit(a)} className="inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-[var(--color-bg-soft)] text-[var(--color-ink-muted)]" aria-label="Edit"><Pencil size={16}/></button>
-                  <button onClick={()=>onDelete(a.id)} className="inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#FDF5F5] text-[var(--color-danger)]" aria-label="Hapus"><Trash2 size={16}/></button>
+                  <button onClick={()=>openEdit(a)} className="icon-btn inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-[var(--color-bg-soft)] text-[var(--color-ink-muted)]" aria-label="Edit"><Pencil size={16}/></button>
+                  <button onClick={()=>onDelete(a.id)} className="icon-btn inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#FDF5F5] text-[var(--color-danger)]" aria-label="Hapus"><Trash2 size={16}/></button>
                 </div>
               </div>
               <p className="mt-3 text-sm leading-7 text-[var(--color-ink-muted)]">{a.address_line}, {a.city}, {a.province} {a.postal_code}</p>

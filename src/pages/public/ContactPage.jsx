@@ -58,8 +58,8 @@ export default function ContactPage() {
 
   return (
     <div>
-      <section className="border-b border-[var(--color-line)] bg-[#F7F7F8]">
-        <div className="container-page py-12 sm:py-16">
+      <section className="ambient-band border-b border-[rgba(23,23,23,0.07)]">
+        <div className="container-page py-12 sm:py-16 stagger-appear">
           <span className="section-kicker">Kontak</span>
           <h1 className="heading-1 text-[var(--color-ink)]">Hubungi HBSTORE</h1>
           <p className="mt-3 max-w-2xl body-text">Ada pertanyaan soal produk, ketersediaan unit baru/second, atau pesanan? Hubungi kami lewat WhatsApp, email, atau kirim pesan melalui form.</p>
@@ -74,26 +74,26 @@ export default function ContactPage() {
                 const Icon = c.icon
                 const inner = (
                   <>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)]"><Icon size={18} /></div>
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"><Icon size={18} /></div>
                     <p className="mt-4 text-sm font-semibold text-[var(--color-ink)]">{c.label}</p>
                     <p className="mt-2 text-sm leading-7 text-[var(--color-ink-muted)] break-words">{c.value}</p>
                   </>
                 )
                 return c.href ? (
-                  <a key={c.label} href={c.href} target={c.external ? '_blank' : undefined} rel={c.external ? 'noopener noreferrer' : undefined} className="card-surface block p-5 transition hover:border-[#D5D0E4] hover:shadow-[var(--shadow-soft)]">
+                  <a key={c.label} href={c.href} target={c.external ? '_blank' : undefined} rel={c.external ? 'noopener noreferrer' : undefined} className="group card-surface card-hover block p-5">
                     {inner}
                   </a>
                 ) : (
-                  <div key={c.label} className="card-surface p-5">{inner}</div>
+                  <div key={c.label} className="group card-surface card-hover p-5">{inner}</div>
                 )
               })}
             </div>
-            <div className="mt-6 overflow-hidden rounded-[24px] border border-[var(--color-line)] bg-[#F7F7F8]">
-              <img src={contactBanner?.image_url || '/assets/photos/banners/about-banner.webp'} alt={contactBanner?.title || 'HBSTORE support'} className="h-full w-full object-cover max-h-[320px]" loading="lazy" />
+            <div data-reveal className="hero-glass-frame mt-6 overflow-hidden rounded-[24px] p-2">
+              <img src={contactBanner?.image_url || '/assets/photos/banners/about-banner.webp'} alt={contactBanner?.title || 'HBSTORE support'} className="h-full w-full rounded-[16px] object-cover max-h-[320px]" loading="lazy" />
             </div>
           </div>
 
-          <div className="card-surface p-6 sm:p-8">
+          <div data-reveal className="glass-float p-6 sm:p-8">
             <h2 className="text-xl font-semibold text-[var(--color-ink)]">Kirim Pesan</h2>
             <p className="mt-2 text-sm leading-7 text-[var(--color-ink-muted)]">Isi form di bawah ini. Pesan akan masuk ke dashboard admin.</p>
             <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-5">

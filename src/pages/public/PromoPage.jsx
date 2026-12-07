@@ -1,17 +1,36 @@
-﻿import { useEffect, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Check, Copy } from 'lucide-react'
 import { listProducts } from '../../services/productService'
 import { listPromotions } from '../../services/promoService'
 import { listBanners } from '../../services/bannerService'
 import ProductCard from '../../components/product/ProductCard'
-import { PageLoading, EmptyState } from '../../components/common/States'
+import { EmptyState, ProductGridSkeleton } from '../../components/common/States'
 import { BannerCTA } from '../../components/common/Sections'
+import { useToastStore } from '../../stores/cartStore'
 
 export default function PromoPage() {
+  const push = useToastStore((s) => s.push)
   const [loading, setLoading] = useState(true)
   const [promos, setPromos] = useState([])
   const [products, setProducts] = useState([])
   const [promoBanner, setPromoBanner] = useState(null)
+  const [copiedCode, setCopiedCode] = useState('')
+  const copyTimer = useRef(0)
+
+  useEffect(() => () => window.clearTimeout(copyTimer.current), [])
+
+  const copyCode = async (code) => {
+    try {
+      await navigator.clipboard?.writeText(code)
+      setCopiedCode(code)
+      window.clearTimeout(copyTimer.current)
+      copyTimer.current = window.setTimeout(() => setCopiedCode(''), 1600)
+      push({ tone: 'success', message: 'Kode voucher berhasil disalin.' })
+    } catch {
+      push({ tone: 'info', message: `Salin kode voucher: ${code}` })
+    }
+  }
 
   useEffect(() => {
     let mounted = true
@@ -31,8 +50,8 @@ export default function PromoPage() {
 
   return (
     <div>
-      <section className="border-b border-[var(--color-line)] bg-[#F7F7F8]">
-        <div className="container-page py-12 sm:py-16">
+      <section className="ambient-band border-b border-[rgba(23,23,23,0.07)]">
+        <div className="container-page py-12 sm:py-16 stagger-appear">
           <span className="section-kicker">Promo</span>
           <h1 className="heading-1 text-[var(--color-ink)]">Penawaran spesial HBSTORE</h1>
           <p className="mt-3 max-w-2xl body-text">Temukan promo aktif dan produk Apple pilihan dengan harga terbaik. Promo dikelola langsung oleh admin.</p>
@@ -50,7 +69,7 @@ export default function PromoPage() {
           imageAlt={promoBanner?.title || 'Promo HBSTORE'}
         />
 
-        {loading ? <PageLoading /> : (
+        {loading ? <ProductGridSkeleton count={4} /> : (
           <>
             <section>
               <div className="section-head">
@@ -62,13 +81,23 @@ export default function PromoPage() {
               {promos.length ? (
                 <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                   {promos.map((promo) => (
-                    <div key={promo.id} className="card-surface p-6">
+                    <div key={promo.id} className="card-surface card-hover p-6">
                       <div className="flex items-start justify-between gap-4">
                         <div>
                           <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-accent)]">{promo.type || 'Promo'}</p>
                           <h3 className="mt-2 text-lg font-semibold text-[var(--color-ink)]">{promo.name}</h3>
                         </div>
-                        {promo.code && <span className="rounded-lg bg-[var(--color-bg-soft)] border border-[var(--color-line)] px-3 py-2 font-mono text-sm font-semibold text-[var(--color-ink)]">{promo.code}</span>}
+                        {promo.code && (
+                          <button
+                            type="button"
+                            onClick={() => copyCode(promo.code)}
+                            title="Salin kode voucher"
+                            className="glass-subtle chip-interactive inline-flex items-center gap-2 rounded-lg px-3 py-2 font-mono text-sm font-semibold text-[var(--color-ink)] hover:border-[rgba(91,60,196,0.3)] hover:bg-[var(--color-accent-soft)]/70 hover:text-[var(--color-accent)]"
+                          >
+                            <span>{promo.code}</span>
+                            {copiedCode === promo.code ? <Check size={14} className="animate-pop text-[var(--color-success)]" /> : <Copy size={14} className="opacity-65" />}
+                          </button>
+                        )}
                       </div>
                       <p className="mt-3 text-sm leading-7 text-[var(--color-ink-muted)]">
                         {promo.discount_percent ? `Diskon ${Number(promo.discount_percent)}%. ` : ''}

@@ -4,11 +4,11 @@ import { Package, CreditCard, BadgeCheck, Truck, CheckCircle2, Clock } from 'luc
 import { getOrderById } from '../../services/orderService'
 import { formatCurrency, formatDateTime } from '../../utils/format'
 import { PageLoading } from '../../components/common/States'
-import { ORDER_STATUS } from '../../config/constants'
+import { ORDER_STATUS, PAYMENT_STATUS } from '../../config/constants'
 
 const steps = [
   { key: 'awaiting_payment', label: 'Pesanan Dibuat', icon: Package },
-  { key: 'awaiting_verification', label: 'Bukti Pembayaran Dikirim', icon: CreditCard },
+  { key: 'awaiting_verification', label: 'Verifikasi Pembayaran Otomatis', icon: CreditCard },
   { key: 'confirmed', label: 'Pembayaran Dikonfirmasi', icon: BadgeCheck },
   { key: 'processing', label: 'Pesanan Diproses', icon: Clock },
   { key: 'shipped', label: 'Pesanan Dikirim', icon: Truck },
@@ -35,7 +35,7 @@ export default function TrackingPage() {
         <p className="mt-2 body-text">Nomor pesanan: <span className="font-semibold text-[var(--color-ink)]">{order.order_number}</span></p>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_0.9fr]">
-          <div className="card-surface p-6">
+          <div data-reveal className="glass-card p-6">
             <div className="flex items-center justify-between gap-4">
               <h2 className="text-lg font-semibold text-[var(--color-ink)]">Timeline</h2>
               <span className={`badge ${cancelled ? 'badge-danger' : order.status === 'completed' ? 'badge-success' : 'badge-warning'}`}>{ORDER_STATUS[order.status]?.label || order.status}</span>
@@ -51,7 +51,7 @@ export default function TrackingPage() {
                   return (
                     <div key={step.key} className="flex gap-4">
                       <div className="flex flex-col items-center">
-                        <div className={`flex h-10 w-10 items-center justify-center rounded-full border ${done ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)] text-[var(--color-accent)]' : 'border-[var(--color-line)] bg-white text-[#A0A0A6]'}`}>
+                        <div className={`flex h-10 w-10 items-center justify-center rounded-full border transition-shadow duration-300 ${done ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)] text-[var(--color-accent)]' : 'border-[var(--color-line)] bg-white text-[#A0A0A6]'} ${current ? 'ring-4 ring-[rgba(91,60,196,0.12)]' : ''}`}>
                           <Icon size={18} />
                         </div>
                         {idx < steps.length - 1 && <div className={`w-px flex-1 min-h-[28px] ${rank > idx ? 'bg-[var(--color-accent)]' : 'bg-[var(--color-line)]'}`} />}
@@ -67,7 +67,7 @@ export default function TrackingPage() {
             )}
 
             {order.shipment?.tracking_number && (
-              <div className="mt-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-bg-soft)] p-4 text-sm">
+              <div className="glass-subtle mt-2 rounded-xl p-4 text-sm">
                 <p className="text-[var(--color-ink-muted)]">Nomor Resi</p>
                 <p className="mt-1 font-semibold text-[var(--color-ink)]">{order.shipment.courier || 'Kurir'} — {order.shipment.tracking_number}</p>
               </div>
@@ -75,15 +75,15 @@ export default function TrackingPage() {
           </div>
 
           <div className="space-y-6">
-            <div className="card-surface p-6">
+            <div data-reveal className="glass-card p-6">
               <h2 className="text-lg font-semibold text-[var(--color-ink)]">Ringkasan</h2>
               <div className="mt-4 space-y-3 text-sm">
                 <div className="flex justify-between gap-4"><span className="text-[var(--color-ink-muted)]">Tanggal</span><span className="text-[var(--color-ink)]">{formatDateTime(order.created_at)}</span></div>
                 <div className="flex justify-between gap-4"><span className="text-[var(--color-ink-muted)]">Total</span><span className="font-semibold text-[var(--color-ink)]">{formatCurrency(order.total)}</span></div>
-                <div className="flex justify-between gap-4"><span className="text-[var(--color-ink-muted)]">Pembayaran</span><span className="text-[var(--color-ink)]">{order.payment_status}</span></div>
+                <div className="flex justify-between gap-4"><span className="text-[var(--color-ink-muted)]">Pembayaran</span><span className="text-[var(--color-ink)]">{PAYMENT_STATUS[order.payment_status]?.label || order.payment_status}</span></div>
               </div>
             </div>
-            <div className="card-surface p-6">
+            <div data-reveal className="glass-card p-6">
               <h2 className="text-lg font-semibold text-[var(--color-ink)]">Item</h2>
               <div className="mt-4 space-y-3">
                 {(order.items || []).map((item) => (

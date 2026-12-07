@@ -20,26 +20,38 @@ const filters = [
 export default function AccountOrdersPage() {
   const profile = useAuthStore((s) => s.profile)
   const [loading, setLoading] = useState(true)
+  const [hasLoaded, setHasLoaded] = useState(false)
   const [orders, setOrders] = useState([])
   const [status, setStatus] = useState('')
-  useEffect(() => { if(!profile?.id) return; setLoading(true); listOrders({ userId: profile.id, status: status || undefined }).then((r)=>{ setOrders(r.data||[]); setLoading(false) }) }, [profile?.id, status])
+  useEffect(() => {
+    if (!profile?.id) return undefined
+    let mounted = true
+    setLoading(true)
+    listOrders({ userId: profile.id, status: status || undefined }).then((r) => {
+      if (!mounted) return
+      setOrders(r.data || [])
+      setLoading(false)
+      setHasLoaded(true)
+    })
+    return () => { mounted = false }
+  }, [profile?.id, status])
 
   return (
     <div className="space-y-5">
-      <div className="card-surface p-6">
+      <div data-reveal className="card-surface p-6">
         <h2 className="text-lg font-semibold text-[var(--color-ink)]">Pesanan Saya</h2>
         <p className="mt-1 text-sm text-[var(--color-ink-muted)]">Lihat riwayat dan status pesanan Anda.</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {filters.map((f)=> (
-            <button key={f.value} onClick={()=>setStatus(f.value)} className={`rounded-full px-4 py-2 text-sm font-medium border transition ${status===f.value ? 'bg-[var(--color-ink)] text-white border-[var(--color-ink)]' : 'border-[var(--color-line)] text-[var(--color-ink-muted)] hover:border-[#CFCFD4]'}`}>{f.label}</button>
+            <button key={f.value} onClick={()=>setStatus(f.value)} className={`chip-interactive rounded-full px-4 py-2 text-sm font-medium ${status===f.value ? 'bg-[var(--color-ink)] text-white border border-transparent shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_12px_-3px_rgba(23,23,23,0.3)]' : 'glass-pill text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'}`}>{f.label}</button>
           ))}
         </div>
       </div>
 
-      {loading ? <PageLoading /> : orders.length ? (
-        <div className="space-y-4">
+      {loading && !hasLoaded ? <PageLoading /> : orders.length ? (
+        <div className={`space-y-4 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${loading ? 'opacity-55 pointer-events-none' : 'opacity-100'}`}>
           {orders.map((o)=> (
-            <div key={o.id} className="card-surface p-5">
+            <div key={o.id} className="card-surface card-hover p-5">
               <div className="flex flex-col gap-3 border-b border-[var(--color-line-soft)] pb-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-sm font-semibold text-[var(--color-ink)]">{o.order_number}</p>

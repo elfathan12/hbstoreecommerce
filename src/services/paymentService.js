@@ -109,9 +109,9 @@ async function invokeMidtrans(orderId, accessToken, currentUserId) {
 
 export async function createMidtransTransaction(orderId) {
   if (!isSupabaseConfigured) {
-    return { data: null, error: { message: 'Pembayaran Midtrans membutuhkan koneksi Supabase.' } }
+    return { data: null, error: { message: 'Pembayaran online belum tersedia saat ini. Silakan coba beberapa saat lagi.' } }
   }
-  const fallback = 'Gagal membuat transaksi Midtrans.'
+  const fallback = 'Gagal menyiapkan pembayaran. Silakan coba lagi.'
   try {
     let accessToken = await resolveAccessToken()
     if (!accessToken || !isJwtLike(accessToken)) {

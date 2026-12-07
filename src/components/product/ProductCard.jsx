@@ -1,5 +1,6 @@
 ﻿import { Link } from 'react-router-dom'
-import { Heart } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Heart, Check } from 'lucide-react'
 import { formatCurrency, getDiscountPercent, getEffectivePrice } from '../../utils/format'
 import { useCartStore, useToastStore } from '../../stores/cartStore'
 import { useAuthStore } from '../../stores/authStore'
@@ -9,10 +10,19 @@ export default function ProductCard({ product, onWishlist }) {
   const addItem = useCartStore((s) => s.addItem)
   const push = useToastStore((s) => s.push)
   const profile = useAuthStore((s) => s.profile)
+  const [added, setAdded] = useState(false)
+  const [imgLoaded, setImgLoaded] = useState(false)
+  const addedTimer = useRef(0)
+  const imgRef = useRef(null)
+  useEffect(() => () => window.clearTimeout(addedTimer.current), [])
   const price = getEffectivePrice(product)
   const base = Number(product.base_price || 0)
   const discount = getDiscountPercent(base, product.sale_price)
   const image = product.main_image_url || product.images?.[0]?.image_url || '/assets/photos/categories/category-iphone.webp'
+
+  useEffect(() => {
+    setImgLoaded(Boolean(imgRef.current?.complete))
+  }, [image])
 
   const metaParts = [
     product.storage_capacity,
@@ -46,6 +56,9 @@ export default function ProductCard({ product, onWishlist }) {
       slug: product.slug,
     })
     push({ tone: 'success', message: 'Produk ditambahkan ke keranjang.' })
+    setAdded(true)
+    window.clearTimeout(addedTimer.current)
+    addedTimer.current = window.setTimeout(() => setAdded(false), 1400)
   }
 
   const handleWishlist = async (e) => {
@@ -68,22 +81,22 @@ export default function ProductCard({ product, onWishlist }) {
   }
 
   return (
-    <Link to={`/products/${product.slug}`} className="group card-surface overflow-hidden transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-soft)]">
-      <div className="relative aspect-[4/4.6] overflow-hidden bg-[#F7F7F8]">
-        <img src={image} alt={product.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]" loading="lazy" />
+    <Link to={`/products/${product.slug}`} className="group card-surface card-interactive overflow-hidden">
+      <div className="card-media relative aspect-[4/4.6] overflow-hidden">
+        <img ref={imgRef} src={image} alt={product.name} onLoad={() => setImgLoaded(true)} onError={() => setImgLoaded(true)} className={`img-smooth h-full w-full object-cover ${imgLoaded ? 'is-loaded' : ''}`} loading="lazy" />
         <div className="absolute left-3 top-3 flex flex-wrap gap-2">
           {product.is_new && <span className="badge badge-dark">Baru</span>}
-          {product.condition && !product.is_new && <span className="badge badge-muted">{product.condition}</span>}
+          {product.condition && !product.is_new && <span className="badge badge-glass">{product.condition}</span>}
           {discount > 0 && <span className="badge badge-accent">-{discount}%</span>}
-          {Number(product.stock || 0) <= 0 && !product.variants?.length && <span className="badge badge-muted">Stok Habis</span>}
+          {Number(product.stock || 0) <= 0 && !product.variants?.length && <span className="badge badge-glass">Stok Habis</span>}
         </div>
-        <button onClick={handleWishlist} className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[var(--color-ink-muted)] shadow-sm hover:text-[var(--color-accent)]" aria-label="Wishlist">
+        <button onClick={handleWishlist} className="glass-fab absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--color-ink-muted)] hover:text-[var(--color-accent)]" aria-label="Wishlist">
           <Heart size={17} />
         </button>
       </div>
-      <div className="p-4">
+      <div className="p-4 border-t border-white/75 bg-gradient-to-b from-white/45 to-transparent">
         <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--color-ink-faint)]">{product.category?.name || 'Apple Product'}</p>
-        <h3 className="mt-2 text-[15px] font-semibold leading-6 text-[var(--color-ink)] line-clamp-2 min-h-[48px]">{product.name}</h3>
+        <h3 className="mt-2 text-[15px] font-semibold leading-6 text-[var(--color-ink)] transition-colors duration-200 group-hover:text-[#0F0F14] line-clamp-2 min-h-[48px]">{product.name}</h3>
         {metaParts.length > 0 && <p className="mt-1 text-xs text-[var(--color-ink-muted)] line-clamp-1">{metaParts.join(' · ')}</p>}
         <div className="mt-3 flex items-baseline gap-2">
           <span className="text-base font-bold text-[var(--color-ink)]">{formatCurrency(price)}</span>
@@ -91,7 +104,9 @@ export default function ProductCard({ product, onWishlist }) {
         </div>
         <div className="mt-4 flex items-center justify-between gap-3">
           <span className="text-xs text-[var(--color-ink-faint)]">{product.variants?.length ? `${product.variants.length} varian` : `Stok ${product.stock ?? 0}`}</span>
-          <button onClick={handleAdd} className="text-sm font-semibold text-[var(--color-accent)] hover:text-[var(--color-accent-hover)]">+ Keranjang</button>
+          <button onClick={handleAdd} aria-live="polite" className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold ${added ? 'glass-pill text-[var(--color-success)]' : 'glass-action-pill'}`}>
+            {added ? <span key="added" className="animate-pop inline-flex items-center gap-1"><Check size={14} strokeWidth={2.5} /> Ditambahkan</span> : '+ Keranjang'}
+          </button>
         </div>
       </div>
     </Link>

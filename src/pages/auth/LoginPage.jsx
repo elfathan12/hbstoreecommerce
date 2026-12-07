@@ -39,7 +39,7 @@ export default function LoginPage() {
 
   return (
     <div className="container-page py-12 sm:py-16">
-      <div className="mx-auto grid max-w-5xl overflow-hidden rounded-[28px] border border-[var(--color-line)] bg-white shadow-[var(--shadow-soft)] lg:grid-cols-2">
+      <div className="glass-float mx-auto grid max-w-5xl overflow-hidden rounded-[28px] lg:grid-cols-2 animate-fade-up">
         <div className="hidden lg:block bg-[#F7F7F8]">
           <img src={authBanner?.image_url || '/assets/photos/banners/hero-macbook.webp'} alt={authBanner?.title || 'HBSTORE'} className="h-full w-full object-cover" loading="lazy" />
         </div>
@@ -69,7 +69,7 @@ export default function LoginPage() {
           </p>
 
           {!isSupabaseConfigured && (
-            <div className="mt-6 rounded-xl bg-[var(--color-bg-soft)] p-4 text-xs leading-6 text-[var(--color-ink-muted)]">
+            <div className="glass mt-6 rounded-xl p-4 text-xs leading-6 text-[var(--color-ink-muted)]">
               <p className="font-semibold text-[var(--color-ink)]">Mode demo lokal (Supabase belum dikonfigurasi)</p>
               <p>Admin: <span className="font-mono">admin / admin123</span> · Pelanggan: <span className="font-mono">pelanggan / pelanggan123</span></p>
             </div>

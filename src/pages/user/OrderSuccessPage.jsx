@@ -29,14 +29,14 @@ export default function OrderSuccessPage() {
 
   return (
     <div className="container-page py-12 sm:py-16">
-      <div className="mx-auto max-w-2xl card-surface p-8 sm:p-10 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)]"><CheckCircle2 size={30} /></div>
+      <div className="mx-auto max-w-2xl glass-float p-8 sm:p-10 text-center animate-fade-up">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)] animate-pop"><CheckCircle2 size={30} /></div>
         <span className="section-kicker mt-6">Pesanan Dibuat</span>
         <h1 className="heading-2 text-[var(--color-ink)]">Pesanan berhasil dibuat!</h1>
-        <p className="mt-3 body-text">Silakan selesaikan pembayaran melalui Midtrans agar pesanan Anda dapat segera diproses.</p>
+        <p className="mt-3 body-text">Selesaikan pembayaran online agar pesanan Anda dapat segera diproses. Tersedia QRIS, Virtual Account, E-Wallet, dan Kartu.</p>
 
         {order && (
-          <div className="mt-8 rounded-2xl bg-[var(--color-bg-soft)] border border-[var(--color-line)] p-5 text-left space-y-3 text-sm">
+          <div className="glass-subtle mt-8 rounded-2xl p-5 text-left space-y-3 text-sm">
             <div className="flex justify-between gap-4"><span className="text-[var(--color-ink-muted)]">Nomor Pesanan</span><span className="font-semibold text-[var(--color-ink)]">{order.order_number}</span></div>
             <div className="flex justify-between gap-4"><span className="text-[var(--color-ink-muted)]">Subtotal</span><span>{formatCurrency(order.subtotal)}</span></div>
             {Number(order.discount_amount || 0) > 0 && (

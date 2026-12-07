@@ -1,5 +1,6 @@
 ﻿import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import { ShieldCheck } from 'lucide-react'
 import { getOrderById } from '../../services/orderService'
 import { formatCurrency } from '../../utils/format'
 import { PageLoading } from '../../components/common/States'
@@ -44,13 +45,14 @@ export default function PaymentPage() {
   return (
     <div className="container-page py-8 sm:py-10">
       <div className="mx-auto max-w-2xl">
-        <div className="text-center">
+        <div className="text-center stagger-appear">
+          <span className="badge badge-glass mb-3"><ShieldCheck size={13} className="text-[var(--color-accent)]" /> Pembayaran Online Aman</span>
           <span className="section-kicker">Pembayaran</span>
           <h1 className="heading-2 text-[var(--color-ink)]">Selesaikan Pembayaran</h1>
-          <p className="mt-2 body-text">Pembayaran diproses otomatis melalui Midtrans. Mendukung kartu, e-wallet, QRIS, dan virtual account.</p>
+          <p className="mt-2 body-text">Pembayaran online aman dengan verifikasi otomatis. Tersedia QRIS, Virtual Account, E-Wallet, dan Kartu.</p>
         </div>
 
-        <div className="card-surface mt-8 p-6 sm:p-8">
+        <div className="glass-float mt-8 p-6 sm:p-8 animate-fade-up">
           <div className="space-y-4 text-sm">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-line)] pb-4">
               <div>
@@ -73,13 +75,13 @@ export default function PaymentPage() {
             </div>
             <div className="flex items-center justify-between gap-4">
               <span className="text-[var(--color-ink-muted)]">Metode Pembayaran</span>
-              <span className="font-semibold text-[var(--color-ink)]">Midtrans (Otomatis)</span>
+              <span className="text-right font-semibold text-[var(--color-ink)]">Pembayaran Instan (QRIS, VA, E-Wallet &amp; Kartu)</span>
             </div>
           </div>
 
           {isRejected && !isPaid && (
             <div className="mt-5 rounded-xl border border-[#F2DCDC] bg-[#FDF5F5] p-4 text-sm text-[#A94444]">
-              Pembayaran sebelumnya ditolak atau dibatalkan. Silakan coba bayar ulang melalui Midtrans.
+              Pembayaran sebelumnya ditolak atau dibatalkan. Silakan lanjutkan pembayaran kembali.
             </div>
           )}
 
@@ -90,13 +92,13 @@ export default function PaymentPage() {
               </div>
             ) : !isMidtransConfigured ? (
               <div className="rounded-xl border border-[#F0E6BF] bg-[#FFFBEB] p-4 text-center text-sm text-[#7A5B00]">
-                Pembayaran online belum dikonfigurasi. Silakan hubungi admin HBSTORE.
+                Pembayaran online belum tersedia saat ini. Silakan hubungi admin HBSTORE.
               </div>
             ) : payable ? (
               <>
                 <MidtransPayButton order={order} onPaid={refreshAfterPayment} onPending={refreshAfterPayment} className="w-full" />
                 <p className="mt-3 text-center text-xs leading-6 text-[var(--color-ink-faint)]">
-                  Anda akan diarahkan ke halaman pembayaran aman Midtrans. Status pesanan diperbarui otomatis setelah pembayaran berhasil.
+                  Halaman pembayaran aman akan terbuka. Status pesanan diverifikasi dan diperbarui otomatis setelah pembayaran berhasil.
                 </p>
               </>
             ) : (
